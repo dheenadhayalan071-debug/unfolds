@@ -6,6 +6,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { Product, inr } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import ToteVisual from "./ToteVisual";
+import Tilt from "./Tilt";
 
 export default function ProductCard({ product, quickAdd = false }: { product: Product; quickAdd?: boolean }) {
   const soldOut = product.availability === "sold-out";
@@ -13,7 +14,8 @@ export default function ProductCard({ product, quickAdd = false }: { product: Pr
   const reduce = useReducedMotion();
 
   return (
-    <motion.article layout className="group relative flex flex-col bg-bone">
+    <Tilt className="h-full">
+    <motion.article layout className="group relative flex h-full flex-col bg-bone">
       <div className="relative overflow-hidden bg-[#E9E4D8]">
         <Link
           href={`/product/${product.slug}`}
@@ -71,5 +73,6 @@ export default function ProductCard({ product, quickAdd = false }: { product: Pr
         </div>
       </div>
     </motion.article>
+    </Tilt>
   );
 }

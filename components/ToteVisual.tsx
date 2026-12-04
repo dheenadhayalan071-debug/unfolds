@@ -134,3 +134,12 @@ export function Mascot({ mood = "happy", className = "" }: { mood?: "happy" | "t
     </svg>
   );
 }
+
+/** Print artwork only — used to texture the 3D tote faces without its flat bag frame. */
+export function TotePrint({ print, accent, className = "" }: { print: PrintKind; accent: string; className?: string }) {
+  return (
+    <svg viewBox="26 44 148 144" className={className} aria-hidden="true" focusable="false">
+      <Print kind={print} accent={accent} />
+    </svg>
+  );
+}

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
-import { PRODUCTS, COLLECTIONS } from "@/lib/products";
+import { PRODUCTS, COLLECTIONS, inr } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
@@ -18,6 +18,9 @@ import AmbientVideo from "@/components/AmbientVideo";
 import Hero from "@/components/home/Hero";
 import Lookbook from "@/components/home/Lookbook";
 import ScrollWords from "@/components/ScrollWords";
+import WorldOrbit from "@/components/WorldOrbit";
+import InkField from "@/components/InkField";
+import Tote3D from "@/components/Tote3D";
 import { Mascot } from "@/components/ToteVisual";
 import { BRAND } from "@/lib/brand";
 
@@ -187,69 +190,38 @@ function Character() {
 }
 
 /* ------------------------------------------------------------------- worlds */
-const WORLD_IMAGES = [
-  "/images/character-art.jpg",
-  "/images/campaign-02.jpg",
-  "/images/studio-02.jpg",
-  "/images/hero-02.jpg",
-  "/images/tote-flatlay.jpg",
-];
-
 function Worlds() {
   return (
     <section className="bg-bone py-16 md:py-24" aria-label="Explore the collection">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead index="05" eyebrow="Explore the collection" title={"FIVE WORLDS.\nONE CANVAS."} />
         <Reveal delay={0.1}>
-          <p className="mt-4 max-w-lg text-smoke/70">Collection concepts — not every world is stocked yet. We only list what exists.</p>
+          <p className="mt-4 max-w-lg text-smoke/70">
+            Collection concepts — not every world is stocked yet. We only list what exists. Turn the carousel to move between them.
+          </p>
         </Reveal>
-        <div className="mt-10 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {COLLECTIONS.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 0.06}>
-              <Link
-                href={`/collections/${c.slug}`}
-                className="group relative flex min-h-[250px] flex-col justify-end overflow-hidden bg-ink p-6 text-bone transition sm:min-h-[300px] sm:p-7 lg:min-h-[340px]"
-                data-cursor="WORLD"
-              >
-                <Image
-                  src={WORLD_IMAGES[i % WORLD_IMAGES.length]}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-[center_35%] opacity-60 transition duration-700 group-hover:scale-[1.06] group-hover:opacity-80"
-                />
-                <span className="absolute inset-0 bg-gradient-to-b from-ink/20 via-ink/40 to-ink/90" aria-hidden />
-                <span className="outline-text absolute right-5 top-4 font-display text-[clamp(44px,12vw,68px)] font-bold leading-none text-transparent" aria-hidden>
-                  0{i + 1}
-                </span>
-                <div className="relative">
-                  <p className="text-[9px] uppercase tracking-[0.32em] text-sand">World 0{i + 1}</p>
-                  <h3 className="display-xl mt-2 text-[clamp(26px,7vw,34px)]">{c.name}</h3>
-                  <p className="mt-1 max-w-[32ch] text-[13px] leading-snug text-bone/75">{c.note}</p>
-                </div>
-                <span className="absolute bottom-5 right-5 grid h-9 w-9 place-items-center rounded-full border border-bone/45 transition group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
-                  <ArrowUpRight size={15} />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-          <Reveal delay={0.3}>
-            <Link
-              href="/shop"
-              className="group flex min-h-[250px] flex-col justify-between border border-ink/25 p-6 transition hover:border-wine sm:min-h-[300px] sm:p-7 lg:min-h-[340px]"
-              data-cursor="ALL"
-            >
+      </div>
+
+      <div className="mt-8">
+        <WorldOrbit />
+      </div>
+
+      <div className="mx-auto mt-8 max-w-7xl px-5 md:px-8">
+        <Reveal delay={0.1}>
+          <Link
+            href="/shop"
+            className="group flex flex-col justify-between gap-4 border border-ink/25 p-6 transition hover:border-wine sm:flex-row sm:items-center"
+            data-cursor="ALL"
+          >
+            <div>
               <span className="eyebrow text-oliveInk">Every print</span>
-              <div>
-                <h3 className="display-xl text-[clamp(26px,7vw,34px)]">ALL TOTES</h3>
-                <p className="mt-1 max-w-[30ch] text-[13px] leading-snug text-smoke/70">Everything currently printed — filters for world, availability and price.</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em]">
-                  SHOP ALL <ArrowRight size={14} className="transition group-hover:translate-x-1" />
-                </span>
-              </div>
-            </Link>
-          </Reveal>
-        </div>
+              <h3 className="display-xl mt-2 text-2xl md:text-3xl">ALL TOTES</h3>
+            </div>
+            <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em]">
+              SHOP ALL <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
@@ -329,7 +301,8 @@ function Studio() {
 function Manifesto() {
   return (
     <section className="relative overflow-hidden bg-ink py-16 text-bone md:py-36" aria-label="Manifesto">
-      <div className="mx-auto max-w-4xl px-5 md:px-8">
+      <InkField />
+      <div className="relative z-10 mx-auto max-w-4xl px-5 md:px-8">
         <div className="flex items-center gap-3">
           <span className="text-[10px] tracking-[0.35em] text-bone/40">07</span>
           <span className="h-px w-8 bg-bone/25" aria-hidden />
@@ -351,35 +324,50 @@ function Manifesto() {
 
 /* ---------------------------------------------------------------- spotlight */
 function Spotlight() {
-  const items = PRODUCTS.filter((p) => p.featured).slice(0, 2);
+  const items = (PRODUCTS.filter((p) => p.featured).length ? PRODUCTS.filter((p) => p.featured) : PRODUCTS).slice(0, 2);
   return (
     <section className="bg-ink py-16 text-bone md:py-24" aria-label="Product spotlight">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead index="08" eyebrow="Product spotlight" title={"IN THE\nSPOTLIGHT."} tone="light" link="/shop" linkLabel="ALL TOTES" />
-        <div className="mt-10 grid gap-10 lg:grid-cols-2">
-          {items.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.1}>
-              <Link href={`/product/${p.slug}`} className="group block" data-cursor="VIEW">
-                <div className="relative aspect-[4/3] overflow-hidden bg-smoke">
-                  <Image
-                    src={i === 0 ? "/images/hero-02.jpg" : "/images/campaign-02.jpg"}
-                    alt={`${p.name} campaign photography`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover opacity-85 transition duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute left-4 top-4 bg-bone/90 px-2 py-1 text-[10px] uppercase tracking-widest2 text-ink">0{i + 1}</span>
-                </div>
-                <div className="mt-5 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="display-xl text-2xl transition group-hover:text-sand md:text-3xl">{p.name}</h3>
-                    <p className="mt-2 max-w-sm text-sm text-bone/70">{p.blurb}</p>
-                  </div>
-                  <ArrowUpRight size={20} className="mt-1 text-bone/50 transition group-hover:translate-x-1 group-hover:text-bone" />
-                </div>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center">
+          <Reveal>
+            <div className="on-dark relative overflow-hidden border border-bone/12 bg-white/[0.03] px-4 py-7 sm:px-6">
+              <div className="flex items-center justify-between gap-4">
+                <p className="eyebrow text-sand">360° view</p>
+                <p className="text-[10px] uppercase tracking-[0.28em] text-bone/40">Drag to turn</p>
+              </div>
+              <Tote3D product={items[0]} className="mt-1 text-bone" />
+            </div>
+          </Reveal>
+
+          <div className="grid gap-8">
+            {items.map((p, i) => (
+              <Reveal key={p.slug} delay={0.1 + i * 0.08}>
+                <Link href={`/product/${p.slug}`} className="group flex items-start gap-5" data-cursor="VIEW">
+                  <span className="relative h-28 w-24 shrink-0 overflow-hidden bg-smoke">
+                    <Image
+                      src={i === 0 ? "/images/hero-02.jpg" : "/images/campaign-02.jpg"}
+                      alt={`${p.name} campaign photography`}
+                      fill
+                      sizes="96px"
+                      className="object-cover opacity-85 transition duration-700 group-hover:scale-105"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="text-[10px] uppercase tracking-[0.28em] text-bone/40">0{i + 1}</span>
+                    <h3 className="display-xl mt-1 text-2xl transition group-hover:text-sand md:text-3xl">{p.name}</h3>
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-bone/70">{p.blurb}</p>
+                    <span className="mt-4 flex items-center justify-between border-t border-bone/15 pt-3">
+                      <span className="font-display text-sm text-bone/80">{inr(p.price)}</span>
+                      <span className="flex items-center gap-1 text-[10px] uppercase tracking-[0.22em] text-bone/60 transition group-hover:text-bone">
+                        VIEW <ArrowUpRight size={13} className="transition group-hover:translate-x-1" />
+                      </span>
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -477,6 +465,7 @@ function Newsletter() {
 
   return (
     <section className="relative overflow-hidden bg-wine py-16 text-bone md:py-24" aria-label="Newsletter">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(217,105,41,0.22),transparent_55%)]" aria-hidden />
       <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full border border-bone/15" aria-hidden />
       <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full border border-bone/10" aria-hidden />
       <div className="relative mx-auto max-w-3xl px-5 text-center md:px-8">

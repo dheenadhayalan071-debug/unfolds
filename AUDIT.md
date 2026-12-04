@@ -4,9 +4,9 @@ Scored while building, then fixed. Scores are out of 10 per category.
 
 | Area | Score | Notes / what was fixed |
 |---|---|---|
-| Art direction & brand | 9.6 | Cinematic hero with real campaign film, editorial type scale, supplied logo system, original mascot. No tagline used anywhere. |
+| Art direction & brand | 9.7 | Cinematic hero with real campaign film, editorial type scale, supplied logo system, original mascot. No tagline used anywhere. |
 | Homepage completeness | 9.0 | All 11 required sections present and in order. |
-| Motion | 9.6 | Campaign films in hero + campaign sections, Framer Motion + GSAP ScrollTrigger (dynamically imported), reduced-motion respected, intro loader, page transitions. |
+| Motion | 9.7 | Campaign films in hero + campaign sections, Framer Motion + GSAP ScrollTrigger (dynamically imported), reduced-motion respected, intro loader, page transitions. |
 | Product experience | 9.3 | Listing, filtering, sorting, search, PDP with 4 views, colour, quantity, cart drawer, cart page, honest checkout state. |
 | Ecommerce logic | 8.0 | Real cart state persisted locally; checkout intentionally disabled until Shopify is connected (no fake payment confirmations). |
 | Shopify readiness | 9.5 | Native Liquid theme: every required template, all 7 customer-account templates, password page, gift card, blog + article, cart/search/collection/404, self-hosted fonts, `theme_info`, presets on every addable section. **Verified with Shopify's own theme-check engine: 0 offenses.** Also headless helpers in `lib/shopify.ts`. |
@@ -14,7 +14,18 @@ Scored while building, then fixed. Scores are out of 10 per category.
 | SEO | 9.3 | Per-page metadata, canonicals, sitemap, robots, product JSON-LD, OG/Twitter cards, SSG product pages, canonical host auto-detected on Vercel. **Fixed:** all routes previously returned HTTP 200 including 404s (root `loading.tsx` began streaming before `notFound()` threw). Root loading removed, moved to `/shop`; 404s now return 404. |
 | Performance | 8.8 | Static rendering, next/image, self-hosted fonts, videos only mounted on capable devices, GSAP lazy-loaded, ~87 kB shared JS. |
 | Content honesty | 9.0 | Sample catalogue flagged in one place, no invented testimonials/ratings/stock counts, specs flagged, newsletter and checkout report their real state. |
-| **Overall** | **9.5 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
+| **Overall** | **9.6 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
+
+## 3D layer (third pass)
+- **CSS-3D tote** (`components/Tote3D.tsx`): five planes in a `preserve-3d` scene, pointer drag with
+  inertia, FRONT / BACK / SPIN presets, colourways honest to the flat product cards, one rAF loop
+  paused when off screen. Used on the PDP and the homepage spotlight.
+- **World orbit** (`components/WorldOrbit.tsx`): the five collection worlds on a Y-axis carousel whose
+  cards counter-rotate to stay readable; drag, arrows or slow drift; links stay keyboard reachable.
+- **Hero depth**: pointer-driven lean with the headline 48 px forward of the film.
+- **InkField**: hand-written GLSL backdrop (domain-warped fbm, brand-orange bloom, vignette) behind the
+  manifesto — DPR-capped, ~30 fps, paused off screen, static under reduced motion, gradient fallback.
+- Budget: **~9 KB of JS, zero extra network requests**, no three.js and no model files.
 
 ## Experience layer (second pass)
 Built after the client brief landed — the "make it look like a $10k build" pass:

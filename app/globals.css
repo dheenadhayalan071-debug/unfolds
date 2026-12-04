@@ -99,3 +99,180 @@ html { -webkit-text-size-adjust: 100%; }
   input, select, textarea { font-size: 16px; } /* stops iOS zoom-on-focus */
   a, button { -webkit-tap-highlight-color: transparent; }
 }
+
+/* ============================================================ depth system */
+/* Shared 3D vocabulary: a scene sets the perspective, layers live on Z. */
+.scene { perspective: 1400px; perspective-origin: 50% 45%; }
+.depth { transform-style: preserve-3d; }
+
+/* --- the tote ------------------------------------------------------------ */
+.tote3d {
+  --w: 250px; --h: 292px; --d: 74px;
+  --canvas: #EFE9DC; --seam: #C9BCA6; --mark: #8C7E66;
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+}
+.tote3d--compact { --w: 206px; --h: 242px; --d: 62px; }
+.tote3d__stage {
+  position: relative; width: 100%;
+  height: calc(var(--h) + 118px);
+  display: grid; place-items: center;
+  perspective: 1300px; perspective-origin: 50% 46%;
+  cursor: grab; touch-action: pan-y; user-select: none;
+  -webkit-user-select: none;
+}
+.tote3d__stage.is-dragging { cursor: grabbing; }
+.tote3d__bag {
+  position: relative; width: var(--w); height: var(--h);
+  transform-style: preserve-3d; will-change: transform;
+  transform: rotateX(-6deg) rotateY(-24deg);
+}
+.tote3d__face {
+  position: absolute; inset: 0;
+  background: var(--canvas);
+  backface-visibility: hidden;
+  border-radius: 3px;
+  box-shadow: inset 0 0 60px rgba(17,17,17,.08), inset 0 0 0 1px rgba(17,17,17,.06);
+  display: grid; place-items: center; overflow: hidden;
+}
+.tote3d__face--front { transform: translateZ(calc(var(--d) / 2)); }
+.tote3d__face--back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.tote3d__print { width: 70%; aspect-ratio: 1; display: grid; place-items: center; opacity: .95; }
+.tote3d__mark {
+  position: absolute; bottom: 16px; left: 0; right: 0; text-align: center;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 8px; letter-spacing: .34em; color: var(--mark); font-weight: 700;
+}
+.tote3d__mark--back { bottom: auto; top: calc(50% - 5px); opacity: .7; }
+.tote3d__stitch { position: absolute; inset: 16px; border: 1px dashed rgba(17,17,17,.12); }
+.tote3d__side {
+  position: absolute; top: 0; left: 50%; margin-left: calc(var(--d) / -2);
+  width: var(--d); height: var(--h);
+  backface-visibility: hidden;
+}
+.tote3d__side--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background: linear-gradient(90deg, rgba(17,17,17,.02), rgba(17,17,17,.22));
+}
+.tote3d__side--right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  background: linear-gradient(270deg, rgba(17,17,17,.02), rgba(17,17,17,.22));
+}
+.tote3d__handle {
+  position: absolute; left: 50%; top: -50px; width: 42%; height: 56px;
+  margin-left: -21%;
+  border: 7px solid var(--seam); border-bottom: 0;
+  border-radius: 60px 60px 0 0;
+  backface-visibility: hidden;
+}
+.tote3d__handle--front { transform: translateZ(calc(var(--d) / 2)); }
+.tote3d__handle--back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.tote3d__floor {
+  position: absolute; bottom: 26px;
+  width: calc(var(--w) * 1.08); height: 32px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(17,17,17,.3), rgba(17,17,17,0) 70%);
+  filter: blur(4px);
+}
+.tote3d.is-dark .tote3d__print { filter: invert(1) hue-rotate(180deg); }
+.tote3d.is-dark .tote3d__side--left { background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(0,0,0,.4)); }
+.tote3d.is-dark .tote3d__side--right { background: linear-gradient(270deg, rgba(255,255,255,.04), rgba(0,0,0,.4)); }
+.tote3d__controls { display: flex; gap: 6px; margin-top: 14px; }
+.tote3d__btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid rgba(17,17,17,.28); background: transparent;
+  padding: 9px 13px; font-size: 9px; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: inherit;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.tote3d__btn:hover { background: #111; color: #F3F0E9; border-color: #111; }
+.tote3d__hint { margin: 10px 0 0; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .5; }
+@media (max-width: 640px) {
+  .tote3d { --w: 200px; --h: 234px; --d: 58px; }
+  .tote3d__stage { height: calc(var(--h) + 104px); }
+  .tote3d__handle { top: -44px; height: 50px; }
+}
+
+/* --- world orbit --------------------------------------------------------- */
+.orbit {
+  --orbit-r: 340px; --orbit-cw: 250px; --orbit-ch: 322px;
+  --orbit-z: calc(var(--orbit-r) * -1);
+  position: relative;
+}
+.orbit__viewport {
+  position: relative; display: grid; place-items: center;
+  height: 430px;
+  perspective: 1500px; perspective-origin: 50% 46%;
+  overflow: hidden;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.orbit__viewport:active { cursor: grabbing; }
+.orbit__ring {
+  position: relative; width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--orbit-z));
+  will-change: transform;
+}
+.orbit__card {
+  position: absolute; left: 0; top: 0;
+  width: var(--orbit-cw); height: var(--orbit-ch);
+  margin-left: calc(var(--orbit-cw) / -2); margin-top: calc(var(--orbit-ch) / -2);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.orbit__link {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  height: 100%; width: 100%; overflow: hidden;
+  background: #111; color: #F3F0E9;
+  box-shadow: 0 30px 60px -30px rgba(17,17,17,.55);
+}
+.orbit__media { position: absolute; inset: 0; }
+.orbit__media img { object-fit: cover; object-position: center 35%; opacity: .62; transition: transform .9s cubic-bezier(.22,1,.36,1), opacity .5s; }
+.orbit__link:hover .orbit__media img { transform: scale(1.06); opacity: .8; }
+.orbit__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,.15), rgba(17,17,17,.45) 45%, rgba(17,17,17,.92)); }
+.orbit__body { position: relative; padding: 18px; display: block; }
+.orbit__index {
+  display: block; font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 30px; font-weight: 700; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(243,240,233,.55);
+  margin-bottom: 8px;
+}
+.orbit__name {
+  display: block; font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-weight: 700; text-transform: uppercase; letter-spacing: -.01em;
+  font-size: 21px; line-height: 1;
+}
+.orbit__note { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: rgba(243,240,233,.72); }
+.orbit__arrow {
+  position: absolute; right: 16px; bottom: 18px;
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1px solid rgba(243,240,233,.45); border-radius: 50%;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.orbit__link:hover .orbit__arrow { background: #F3F0E9; color: #111; border-color: #F3F0E9; }
+.orbit__controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; }
+.orbit__nav {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1px solid rgba(17,17,17,.25); background: none; color: inherit;
+  transition: background .2s, color .2s;
+}
+.orbit__nav:hover { background: #111; color: #F3F0E9; }
+.orbit__counter { margin: 0; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: rgba(17,17,17,.55); }
+@media (max-width: 900px) {
+  .orbit { --orbit-r: 250px; --orbit-cw: 205px; --orbit-ch: 268px; }
+  .orbit__viewport { height: 356px; }
+}
+@media (max-width: 640px) {
+  .orbit { --orbit-r: 190px; --orbit-cw: 168px; --orbit-ch: 228px; }
+  .orbit__viewport { height: 318px; }
+  .orbit__body { padding: 14px; }
+  .orbit__index { font-size: 24px; }
+  .orbit__name { font-size: 16px; }
+  .orbit__note { font-size: 10.5px; }
+  .orbit__arrow { width: 26px; height: 26px; right: 12px; bottom: 14px; }
+}
+
+/* tote + orbit on dark surfaces */
+.on-dark .tote3d__btn { border-color: rgba(243,240,233,.35); color: #F3F0E9; }
+.on-dark .tote3d__btn:hover { background: #F3F0E9; color: #111; border-color: #F3F0E9; }
+.on-dark .tote3d__hint { color: rgba(243,240,233,.55); opacity: 1; }
+.on-dark .tote3d__floor { background: radial-gradient(ellipse at center, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); }
