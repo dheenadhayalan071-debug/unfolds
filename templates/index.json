@@ -18,53 +18,6 @@
     "character": {
       "type": "unfolds-character"
     },
-    "collections": {
-      "type": "unfolds-collections",
-      "blocks": {
-        "c1": {
-          "type": "world",
-          "settings": {
-            "title": "CHARACTER CLUB",
-            "note": "Where the Unexpected lives."
-          }
-        },
-        "c2": {
-          "type": "world",
-          "settings": {
-            "title": "OFFBEAT",
-            "note": "Odd shapes, honest humour."
-          }
-        },
-        "c3": {
-          "type": "world",
-          "settings": {
-            "title": "LITTLE THINGS",
-            "note": "Small prints, big personality."
-          }
-        },
-        "c4": {
-          "type": "world",
-          "settings": {
-            "title": "AFTER HOURS",
-            "note": "Made for late-night wanderers."
-          }
-        },
-        "c5": {
-          "type": "world",
-          "settings": {
-            "title": "CULTURE STUDIES",
-            "note": "Observations from the everyday."
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5"
-      ]
-    },
     "campaign": {
       "type": "unfolds-campaign"
     },
@@ -214,6 +167,53 @@
         "l2",
         "l3"
       ]
+    },
+    "orbit": {
+      "type": "unfolds-orbit",
+      "blocks": {
+        "c1": {
+          "type": "world",
+          "settings": {
+            "title": "CHARACTER CLUB",
+            "note": "Where the Unexpected lives."
+          }
+        },
+        "c2": {
+          "type": "world",
+          "settings": {
+            "title": "OFFBEAT",
+            "note": "Odd shapes, honest humour."
+          }
+        },
+        "c3": {
+          "type": "world",
+          "settings": {
+            "title": "LITTLE THINGS",
+            "note": "Small prints, big personality."
+          }
+        },
+        "c4": {
+          "type": "world",
+          "settings": {
+            "title": "AFTER HOURS",
+            "note": "Made for late-night wanderers."
+          }
+        },
+        "c5": {
+          "type": "world",
+          "settings": {
+            "title": "CULTURE STUDIES",
+            "note": "Observations from the everyday."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
     }
   },
   "order": [
@@ -222,7 +222,7 @@
     "statement",
     "drop",
     "character",
-    "collections",
+    "orbit",
     "campaign",
     "rail",
     "studio",

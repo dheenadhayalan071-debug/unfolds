@@ -1,0 +1,87 @@
+<section class="orbit3d pad" aria-labelledby="orbit-{{ section.id }}">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="display" id="orbit-{{ section.id }}">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="orbit3d__hint">{{ section.settings.hint }}</p>
+    </div>
+  </div>
+
+  {%- assign fallback_worlds = 'character-art.jpg,campaign-02.jpg,studio-02.jpg,hero-02.jpg,tote-flatlay.jpg' | split: ',' -%}
+  <div class="orbit3d__viewport" data-orbit role="region" aria-label="{{ section.settings.heading | escape }} — drag to turn the carousel">
+    <div class="orbit3d__ring" data-orbit-ring>
+      {%- for block in section.blocks -%}
+        {%- assign idx = forloop.index0 | modulo: 5 -%}
+        {%- assign fallback_world = fallback_worlds[idx] -%}
+        <div class="orbit3d__slot" data-orbit-slot {{ block.shopify_attributes }}>
+          <a class="orbit3d__card" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+            <span class="orbit3d__media">
+              {%- if block.settings.image -%}
+                {%- assign orbit_alt = block.settings.image.alt | default: block.settings.title -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 300px, 170px', alt: orbit_alt }}
+              {%- else -%}
+                <img src="{{ fallback_world | asset_img_url: '800x' }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="800" height="900">
+              {%- endif -%}
+              <span class="orbit3d__scrim" aria-hidden="true"></span>
+            </span>
+            <span class="orbit3d__body">
+              <span class="orbit3d__num" aria-hidden="true">0{{ forloop.index }}</span>
+              <span class="orbit3d__title">{{ block.settings.title }}</span>
+              <span class="orbit3d__note">{{ block.settings.note }}</span>
+              <span class="orbit3d__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </span>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="wrap orbit3d__nav">
+    <button type="button" data-orbit-prev aria-label="Previous world">&#8592;</button>
+    <p class="orbit3d__caption">{{ section.settings.caption }}</p>
+    <button type="button" data-orbit-next aria-label="Next world">&#8594;</button>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UNFOLDS Orbit",
+  "tag": "section",
+  "class": "unfolds-orbit",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Explore the collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "FIVE WORLDS. ONE CANVAS." },
+    { "type": "text", "id": "hint", "label": "Hint", "default": "Drag the carousel to turn it" },
+    { "type": "text", "id": "caption", "label": "Caption", "default": "FIVE WORLDS · ONE CANVAS" }
+  ],
+  "blocks": [
+    {
+      "type": "world",
+      "name": "Collection world",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "CHARACTER CLUB" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Where the Unexpected lives." },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use a bundled campaign still." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UNFOLDS Orbit",
+      "blocks": [
+        { "type": "world" },
+        { "type": "world", "settings": { "title": "OFFBEAT", "note": "Odd shapes, honest humour." } },
+        { "type": "world", "settings": { "title": "LITTLE THINGS", "note": "Small prints, big personality." } },
+        { "type": "world", "settings": { "title": "AFTER HOURS", "note": "Made for late-night wanderers." } },
+        { "type": "world", "settings": { "title": "CULTURE STUDIES", "note": "Observations from the everyday." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

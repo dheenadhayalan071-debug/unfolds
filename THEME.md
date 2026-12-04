@@ -14,7 +14,7 @@ wine `#703C43`, brand orange `#D96929`; Space Grotesk / Inter / Cormorant Garamo
 structural rules it does not cover. Current result:
 
 ```
-theme-check: 0 offense(s) · structural: 0 error(s) · 75 files
+theme-check: 0 offense(s) · structural: 0 error(s) · 78 files
 ✓ theme is structurally complete and passes every Shopify theme-check rule.
 ```
 
@@ -61,9 +61,15 @@ shopify theme check --path .                     # same rules as npm run theme:c
 | `unfolds-campaign-rail` | horizontal, scroll-snapped index of five frames with arrow controls | native horizontal scroll; arrows disable at the ends |
 | `unfolds-manifesto` | dark band whose text lights up word by word while scrolling | fully legible static paragraph under reduced motion |
 | `unfolds-lookbook` | three campaign plates beside a sticky quote column | ordinary stacked column under 960 px |
+| `unfolds-orbit` | the collection worlds on a CSS-3D ring ‐ cards counter-rotate to stay readable; drag, arrows, slow drift | static ring under reduced motion; all cards remain links |
 
-All three ship with bundled campaign stills, so they never render empty, and every image,
+All of them ship with bundled campaign stills, so they never render empty, and every image,
 caption, link and principle is editable (or removable) in the theme editor.
+
+The theme also carries the site's pointer-depth behaviour on capable devices: collection cards,
+product cards and orbit cards lean a few degrees toward the cursor, and the hero content and film
+drift in opposite directions. It is disabled for touch, for `prefers-reduced-motion`, and it never
+gates any content or link.
 
 ## Bundled media
 The theme ships with its own imagery so it never renders empty — replace any of it from the
@@ -84,7 +90,7 @@ Films are silent H.264 with `+faststart` (2.3 MB and 1.7 MB) and are skipped und
 ## Templates
 | Template | Contents |
 |---|---|
-| `index.json` | hero (video/poster), marquee, statement, product grid, character, collection worlds, campaign, campaign rail, print studio, manifesto, lookbook, newsletter |
+| `index.json` | hero (video/poster), marquee, statement, product grid, character, world orbit, campaign, campaign rail, print studio, manifesto, lookbook, newsletter |
 | `product.json` | gallery + thumbs, variant picker, spec tags, add to bag, dynamic checkout button, related products |
 | `collection.json` | product grid, tag filters, pagination |
 | `list-collections.json` | collection worlds |

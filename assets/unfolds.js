@@ -202,4 +202,114 @@
     window.addEventListener("resize", sync);
     sync();
   }
+
+  /* 3D orbit — worlds travel a ring, every card counter-rotates to face the viewer */
+  const orbit = $("[data-orbit]");
+  if (orbit) {
+    const ring = $("[data-orbit-ring]", orbit);
+    const slots = $$("[data-orbit-slot]", orbit);
+    if (ring && slots.length) {
+      const step = 360 / slots.length;
+      const st = { a: 0, v: 0, drag: false, lastX: 0, visible: true, idle: 0 };
+
+      const paint = () => {
+        ring.style.transform = "translateZ(var(--orbit-z)) rotateY(" + st.a.toFixed(2) + "deg)";
+        slots.forEach((slot, i) => {
+          const ang = i * step + st.a;
+          slot.style.transform =
+            "rotateY(" + ang.toFixed(2) + "deg) translateZ(var(--orbit-r)) rotateY(" + (-ang).toFixed(2) + "deg)";
+          const facing = Math.cos((ang * Math.PI) / 180);
+          slot.style.opacity = String(0.42 + 0.58 * ((facing + 1) / 2));
+        });
+      };
+      paint();
+
+      if (!reduce) {
+        let prev = performance.now();
+        const tick = (now) => {
+          requestAnimationFrame(tick);
+          const dt = Math.min(64, now - prev) / 16.67;
+          prev = now;
+          if (!st.visible) return;
+          if (!st.drag) {
+            st.v *= 0.94;
+            st.a += st.v * dt;
+            if (Math.abs(st.v) < 0.02) {
+              st.idle += dt;
+              if (st.idle > 40) st.a -= 0.06 * dt; // slow drift once it settles
+            } else {
+              st.idle = 0;
+            }
+          }
+          paint();
+        };
+        requestAnimationFrame(tick);
+
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => { st.visible = entries[0] ? entries[0].isIntersecting : true; },
+            { rootMargin: "160px" }
+          );
+          io.observe(orbit);
+        }
+      }
+
+      orbit.addEventListener("pointerdown", (e) => {
+        st.drag = true;
+        st.v = 0;
+        st.lastX = e.clientX;
+      });
+      orbit.addEventListener("pointermove", (e) => {
+        if (!st.drag) return;
+        const dx = e.clientX - st.lastX;
+        st.lastX = e.clientX;
+        st.a += dx * 0.35;
+        st.v = dx * 0.28;
+        paint();
+      });
+      const stopOrbit = () => { st.drag = false; };
+      orbit.addEventListener("pointerup", stopOrbit);
+      orbit.addEventListener("pointercancel", stopOrbit);
+      orbit.addEventListener("pointerleave", stopOrbit);
+
+      const nudge = (dir) => { st.v += dir * 3; };
+      const prevBtnEl = $("[data-orbit-prev]");
+      const nextBtnEl = $("[data-orbit-next]");
+      if (prevBtnEl) prevBtnEl.addEventListener("click", () => nudge(-1));
+      if (nextBtnEl) nextBtnEl.addEventListener("click", () => nudge(1));
+    }
+  }
+
+  /* pointer depth — tilt cards and let the hero lean toward the cursor */
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!reduce && fine) {
+    $$(".collection-card, .card, .orbit3d__card").forEach((card) => {
+      card.classList.add("tiltable");
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform =
+          "perspective(900px) rotateY(" + (x * 6).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+
+    const hero = $(".hero");
+    if (hero) {
+      const content = $(".hero__content", hero);
+      const media = $(".hero__media", hero);
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        if (content) content.style.transform = "translate3d(" + (-x * 10).toFixed(2) + "px," + (-y * 8).toFixed(2) + "px,0)";
+        if (media) media.style.transform = "translate3d(" + (x * 14).toFixed(2) + "px," + (y * 10).toFixed(2) + "px,0) scale(1.05)";
+      });
+      hero.addEventListener("pointerleave", () => {
+        if (content) content.style.transform = "";
+        if (media) media.style.transform = "";
+      });
+    }
+  }
 })();
