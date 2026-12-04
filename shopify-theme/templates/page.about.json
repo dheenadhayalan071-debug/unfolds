@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": { "type": "main-page" },
+    "statement": { "type": "unfolds-statement" },
+    "character": { "type": "unfolds-character" },
+    "newsletter": { "type": "unfolds-newsletter" }
+  },
+  "order": ["main", "statement", "character", "newsletter"]
+}

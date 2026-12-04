@@ -1,0 +1,31 @@
+<section style="position:relative;min-height:70vh;display:grid;place-items:center;background:var(--ink);color:var(--bone);overflow:hidden;text-align:center" aria-labelledby="camp-{{ section.id }}">
+  {%- if section.settings.video -%}
+    <div style="position:absolute;inset:0">
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.55),rgba(17,17,17,.88))"></div>
+    </div>
+  {%- elsif section.settings.image -%}
+    <div style="position:absolute;inset:0">
+      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', alt: section.settings.image.alt | default: 'UNfolds campaign' }}
+    </div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.5),rgba(17,17,17,.85))"></div>
+  {%- endif -%}
+  <div class="wrap" style="position:relative;z-index:2;padding:100px 20px">
+    <p class="eyebrow" style="color:var(--sand)">{{ section.settings.eyebrow }}</p>
+    <h2 class="display" id="camp-{{ section.id }}" style="font-size:clamp(38px,8vw,110px);margin:16px 0">{{ section.settings.heading }}</h2>
+    <p style="opacity:.8;max-width:520px;margin:0 auto">{{ section.settings.copy }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "UNfolds Campaign",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Campaign film" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "ART YOU CAN CARRY." },
+    { "type": "textarea", "id": "copy", "label": "Copy", "default": "Printed totes, streets, close-up print detail." },
+    { "type": "image_picker", "id": "image", "label": "Campaign image / poster" },
+    { "type": "video", "id": "video", "label": "Campaign video (optional, muted loop)" }
+  ],
+  "presets": [{ "name": "UNfolds Campaign" }]
+}
+{% endschema %}

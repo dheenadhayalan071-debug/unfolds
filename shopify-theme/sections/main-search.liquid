@@ -1,0 +1,18 @@
+<div class="wrap pad">
+  <p class="eyebrow">Search</p>
+  <h1 class="display" style="font-size:clamp(34px,6vw,64px);margin:12px 0 22px">FIND YOUR TOTE.</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;max-width:520px;border:1px solid rgba(17,17,17,.45)">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Try “moon”, “orbit”, “character”…" aria-label="Search products" style="border:0">
+    <button class="btn" type="submit">SEARCH</button>
+  </form>
+  {%- if search.performed -%}
+    <p class="muted" style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:24px">{{ search.results_count }} RESULT{% if search.results_count != 1 %}S{% endif %} FOR “{{ search.terms }}”</p>
+    <div class="product-grid">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}{ "name": "Search page", "settings": [] }{% endschema %}

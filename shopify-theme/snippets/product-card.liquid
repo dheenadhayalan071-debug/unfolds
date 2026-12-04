@@ -1,0 +1,23 @@
+<article class="card reveal">
+  <a class="card__media" href="{{ product.url }}" aria-label="View {{ product.title | escape }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '(max-width: 759px) 50vw, (max-width: 1079px) 33vw, 25vw', alt: product.featured_image.alt | default: product.title }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}
+    {%- endif -%}
+    {%- unless product.available -%}
+      <span class="card__soldout"><span>SOLD OUT</span></span>
+    {%- endunless -%}
+    {%- if product.tags contains 'demo' -%}<span class="card__badge">DEMO PRODUCT</span>{%- endif -%}
+  </a>
+  <div class="card__row">
+    <div>
+      <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      <p class="meta">{{ product.type | default: 'Printed tote bag' }}</p>
+    </div>
+    <p class="price">{{ product.price | money }}</p>
+  </div>
+  <p class="avail {% unless product.available %}low{% endunless %}">
+    {%- if product.available -%}AVAILABLE{%- else -%}SOLD OUT{%- endif -%}
+  </p>
+</article>

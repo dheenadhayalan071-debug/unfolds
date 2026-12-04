@@ -1,0 +1,38 @@
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-400-italic.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+body { background: #F3F0E9; color: #111111; font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+::selection { background: #703C43; color: #F3F0E9; }
+.nav-header { color: #111111; }
+body:has([data-hero-dark]) .nav-header.nav-floating { color: #F3F0E9; }
+
+.display-xl { font-family: var(--font-display); font-weight: 700; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
+.eyebrow { font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 600; }
+.outline-text { -webkit-text-stroke: 1.5px rgba(243,240,233,.9); color: transparent; }
+.outline-ink { -webkit-text-stroke: 1px rgba(17,17,17,.35); color: transparent; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

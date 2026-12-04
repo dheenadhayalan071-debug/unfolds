@@ -1,0 +1,29 @@
+<section class="pad" style="background:var(--smoke);color:var(--bone)" aria-labelledby="char-{{ section.id }}">
+  <div class="wrap" style="display:grid;gap:40px;grid-template-columns:1fr;align-items:center">
+    <div>
+      <p class="eyebrow" style="color:var(--sand)">{{ section.settings.eyebrow }}</p>
+      <h2 class="display" id="char-{{ section.id }}" style="font-size:clamp(34px,6vw,64px);margin:14px 0 20px">{{ section.settings.heading }}</h2>
+      <p style="color:rgba(243,240,233,.78);max-width:460px">{{ section.settings.copy }}</p>
+      <a class="btn btn--light" style="margin-top:26px" href="{{ section.settings.link | default: routes.all_products_collection_url }}">SHOP CHARACTER CLUB</a>
+    </div>
+    {%- if section.settings.image -%}
+      <div style="position:relative;aspect-ratio:4/3;overflow:hidden">
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 900px) 100vw, 50vw', alt: section.settings.image.alt | default: 'Original UNfolds character artwork' }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+<style>#shopify-section-{{ section.id }} .wrap{grid-template-columns:1fr}@media(min-width:900px){#shopify-section-{{ section.id }} .wrap{grid-template-columns:1fr 1fr}}</style>
+{% schema %}
+{
+  "name": "UNfolds Character",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Character universe" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "MEET THE UNEXPECTED." },
+    { "type": "textarea", "id": "copy", "label": "Copy", "default": "An original fictional character, drawn in-house and endlessly adaptable. Playful, expressive, and completely ours." },
+    { "type": "image_picker", "id": "image", "label": "Character artwork" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "UNfolds Character" }]
+}
+{% endschema %}

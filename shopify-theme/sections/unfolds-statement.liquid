@@ -1,0 +1,20 @@
+<section class="pad-lg statement" aria-labelledby="stmt-{{ section.id }}">
+  <div class="wrap">
+    <p class="eyebrow reveal">{{ section.settings.eyebrow }}</p>
+    <h2 class="display reveal" id="stmt-{{ section.id }}">{{ section.settings.heading }}</h2>
+    <p class="quote reveal">“{{ section.settings.quote }}”</p>
+    <p class="reveal" style="font-family:var(--serif);font-style:italic;color:var(--wine);font-size:20px;margin-top:24px">{{ section.settings.signature }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "UNfolds Statement",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The UNfolds position" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "NOT MADE TO BLEND IN." },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "We believe fashion is an extension of who you are. Your interests, your humour, your creativity and everything that makes you different." },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "— the UNfolds studio" }
+  ],
+  "presets": [{ "name": "UNfolds Statement" }]
+}
+{% endschema %}
