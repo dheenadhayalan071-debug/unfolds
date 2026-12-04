@@ -14,7 +14,7 @@ wine `#703C43`, brand orange `#D96929`; Space Grotesk / Inter / Cormorant Garamo
 structural rules it does not cover. Current result:
 
 ```
-theme-check: 0 offense(s) · structural: 0 error(s) · 64 files
+theme-check: 0 offense(s) · structural: 0 error(s) · 75 files
 ✓ theme is structurally complete and passes every Shopify theme-check rule.
 ```
 
@@ -55,6 +55,16 @@ shopify theme check --path .                     # same rules as npm run theme:c
 7. **Payments** — accept a payment provider in Shopify Payments settings. Checkout is Shopify's
    own; the theme never simulates a payment.
 
+## Signature sections (mirroring the Next.js site)
+| Section | What it does | Degrades to |
+|---|---|---|
+| `unfolds-campaign-rail` | horizontal, scroll-snapped index of five frames with arrow controls | native horizontal scroll; arrows disable at the ends |
+| `unfolds-manifesto` | dark band whose text lights up word by word while scrolling | fully legible static paragraph under reduced motion |
+| `unfolds-lookbook` | three campaign plates beside a sticky quote column | ordinary stacked column under 960 px |
+
+All three ship with bundled campaign stills, so they never render empty, and every image,
+caption, link and principle is editable (or removable) in the theme editor.
+
 ## Bundled media
 The theme ships with its own imagery so it never renders empty — replace any of it from the
 theme editor and the bundled file stops being used:
@@ -74,7 +84,7 @@ Films are silent H.264 with `+faststart` (2.3 MB and 1.7 MB) and are skipped und
 ## Templates
 | Template | Contents |
 |---|---|
-| `index.json` | hero (video/poster), marquee, statement, product grid, character, collection worlds, campaign, print studio, newsletter |
+| `index.json` | hero (video/poster), marquee, statement, product grid, character, collection worlds, campaign, campaign rail, print studio, manifesto, lookbook, newsletter |
 | `product.json` | gallery + thumbs, variant picker, spec tags, add to bag, dynamic checkout button, related products |
 | `collection.json` | product grid, tag filters, pagination |
 | `list-collections.json` | collection worlds |

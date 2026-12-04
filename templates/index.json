@@ -1,33 +1,233 @@
 {
   "sections": {
-    "hero": { "type": "unfolds-hero" },
-    "marquee": { "type": "unfolds-marquee" },
-    "statement": { "type": "unfolds-statement" },
-    "drop": { "type": "unfolds-product-grid", "settings": { "collection": "frontpage" } },
-    "character": { "type": "unfolds-character" },
+    "hero": {
+      "type": "unfolds-hero"
+    },
+    "marquee": {
+      "type": "unfolds-marquee"
+    },
+    "statement": {
+      "type": "unfolds-statement"
+    },
+    "drop": {
+      "type": "unfolds-product-grid",
+      "settings": {
+        "collection": "frontpage"
+      }
+    },
+    "character": {
+      "type": "unfolds-character"
+    },
     "collections": {
       "type": "unfolds-collections",
       "blocks": {
-        "c1": { "type": "world", "settings": { "title": "CHARACTER CLUB", "note": "Where the Unexpected lives." } },
-        "c2": { "type": "world", "settings": { "title": "OFFBEAT", "note": "Odd shapes, honest humour." } },
-        "c3": { "type": "world", "settings": { "title": "LITTLE THINGS", "note": "Small prints, big personality." } },
-        "c4": { "type": "world", "settings": { "title": "AFTER HOURS", "note": "Made for late-night wanderers." } },
-        "c5": { "type": "world", "settings": { "title": "CULTURE STUDIES", "note": "Observations from the everyday." } }
+        "c1": {
+          "type": "world",
+          "settings": {
+            "title": "CHARACTER CLUB",
+            "note": "Where the Unexpected lives."
+          }
+        },
+        "c2": {
+          "type": "world",
+          "settings": {
+            "title": "OFFBEAT",
+            "note": "Odd shapes, honest humour."
+          }
+        },
+        "c3": {
+          "type": "world",
+          "settings": {
+            "title": "LITTLE THINGS",
+            "note": "Small prints, big personality."
+          }
+        },
+        "c4": {
+          "type": "world",
+          "settings": {
+            "title": "AFTER HOURS",
+            "note": "Made for late-night wanderers."
+          }
+        },
+        "c5": {
+          "type": "world",
+          "settings": {
+            "title": "CULTURE STUDIES",
+            "note": "Observations from the everyday."
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3", "c4", "c5"]
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
     },
-    "campaign": { "type": "unfolds-campaign" },
+    "campaign": {
+      "type": "unfolds-campaign"
+    },
     "studio": {
       "type": "unfolds-studio",
       "blocks": {
-        "s1": { "type": "step", "settings": { "step": "Original graphic artwork, drawn in-house" } },
-        "s2": { "type": "step", "settings": { "step": "Design development & print preparation" } },
-        "s3": { "type": "step", "settings": { "step": "Screen printing on canvas fabric" } },
-        "s4": { "type": "step", "settings": { "step": "Finished tote bags, checked by hand" } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "step": "Original graphic artwork, drawn in-house"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "step": "Design development & print preparation"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "step": "Screen printing on canvas fabric"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "step": "Finished tote bags, checked by hand"
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3", "s4"]
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
     },
-    "newsletter": { "type": "unfolds-newsletter" }
+    "newsletter": {
+      "type": "unfolds-newsletter"
+    },
+    "rail": {
+      "type": "unfolds-campaign-rail",
+      "blocks": {
+        "f1": {
+          "type": "frame",
+          "settings": {
+            "label": "After dark",
+            "note": "Sun-spiral tote, night street"
+          }
+        },
+        "f2": {
+          "type": "frame",
+          "settings": {
+            "label": "Two of a kind",
+            "note": "Canvas in motion"
+          }
+        },
+        "f3": {
+          "type": "frame",
+          "settings": {
+            "label": "In the studio",
+            "note": "Ink, screens, canvas"
+          }
+        },
+        "f4": {
+          "type": "frame",
+          "settings": {
+            "label": "The Unexpected",
+            "note": "Original character art"
+          }
+        },
+        "f5": {
+          "type": "frame",
+          "settings": {
+            "label": "The weave",
+            "note": "Print surface, macro"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ]
+    },
+    "manifesto": {
+      "type": "unfolds-manifesto",
+      "blocks": {
+        "p1": {
+          "type": "principle",
+          "settings": {
+            "title": "Original",
+            "copy": "Drawn in-house, never borrowed."
+          }
+        },
+        "p2": {
+          "type": "principle",
+          "settings": {
+            "title": "Printed",
+            "copy": "Ink on canvas. Never embroidery."
+          }
+        },
+        "p3": {
+          "type": "principle",
+          "settings": {
+            "title": "Small batch",
+            "copy": "Made to be carried, not collected."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "lookbook": {
+      "type": "unfolds-lookbook",
+      "blocks": {
+        "l1": {
+          "type": "plate",
+          "settings": {
+            "plate": "I",
+            "caption": "The sun-spiral print, after dark."
+          }
+        },
+        "l2": {
+          "type": "plate",
+          "settings": {
+            "plate": "II",
+            "caption": "Canvas in motion, on the street."
+          }
+        },
+        "l3": {
+          "type": "plate",
+          "settings": {
+            "plate": "III",
+            "caption": "The weave, up close."
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ]
+    }
   },
-  "order": ["hero", "marquee", "statement", "drop", "character", "collections", "campaign", "studio", "newsletter"]
+  "order": [
+    "hero",
+    "marquee",
+    "statement",
+    "drop",
+    "character",
+    "collections",
+    "campaign",
+    "rail",
+    "studio",
+    "manifesto",
+    "lookbook",
+    "newsletter"
+  ]
 }

@@ -1,0 +1,62 @@
+<section class="manifesto pad-lg" aria-labelledby="manifesto-{{ section.id }}">
+  <div class="wrap">
+    <div class="manifesto__head">
+      <span class="manifesto__chapter">{{ section.settings.chapter }}</span>
+      <span class="manifesto__rule" aria-hidden="true"></span>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    </div>
+
+    <p class="manifesto__text" data-manifesto>{{ section.settings.text }}</p>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="manifesto__principles">
+        {%- for block in section.blocks -%}
+          <div class="manifesto__principle" {{ block.shopify_attributes }}>
+            <span class="manifesto__label">{{ block.settings.title }}</span>
+            <p>{{ block.settings.copy }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UNFOLDS Manifesto",
+  "tag": "section",
+  "class": "unfolds-manifesto",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "chapter", "label": "Chapter number", "default": "07" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Manifesto" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Manifesto text",
+      "info": "Each word lights up as the reader scrolls past. Keep it to three or four sentences.",
+      "default": "We are not interested in the bag that disappears into a crowd. We are interested in the one you reach for because it is yours — printed with a drawing that made someone in the studio laugh, or stop, or keep going. Canvas, ink, and a point of view."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "principle",
+      "name": "Principle",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Original" },
+        { "type": "text", "id": "copy", "label": "Copy", "default": "Drawn in-house, never borrowed." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UNFOLDS Manifesto",
+      "blocks": [
+        { "type": "principle", "settings": { "title": "Original", "copy": "Drawn in-house, never borrowed." } },
+        { "type": "principle", "settings": { "title": "Printed", "copy": "Ink on canvas. Never embroidery." } },
+        { "type": "principle", "settings": { "title": "Small batch", "copy": "Made to be carried, not collected." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
