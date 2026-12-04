@@ -76,7 +76,8 @@ connects a branch whose theme sits at the top level. The Next.js storefront in `
 `components/` and `lib/` shares the same checkout and is ignored by Shopify's sync.
 
 The theme carries the same signature sections — a scroll-snapped campaign rail, a scroll-lit
-manifesto and a sticky-column lookbook — all in vanilla JS, all with bundled media.
+manifesto, a sticky-column lookbook and a CSS-3D world orbit — all in vanilla JS, all with bundled
+media, plus pointer-depth tilt on cards and the hero.
 
 It is a complete Online Store 2.0 theme — every required template, all seven classic
 customer-account templates, a password page, gift card, blog + article, cart, search,

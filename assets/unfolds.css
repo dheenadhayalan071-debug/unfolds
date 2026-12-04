@@ -347,3 +347,72 @@ section{position:relative}
   .collection-card h3{font-size:26px}
   .rail__frame{flex-basis:88%}
 }
+
+/* ---------------------------------------------------------------- orbit (3D) */
+.orbit3d{overflow:hidden}
+.orbit3d .section-head{margin-bottom:18px}
+.orbit3d__hint{margin:0;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--olive-deep)}
+.orbit3d__viewport{
+  --orbit-r:320px;--orbit-cw:250px;--orbit-ch:320px;--orbit-z:calc(var(--orbit-r) * -1);
+  position:relative;display:grid;place-items:center;height:430px;
+  perspective:1500px;perspective-origin:50% 46%;overflow:hidden;
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.orbit3d__viewport:active{cursor:grabbing}
+.orbit3d__ring{position:relative;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--orbit-z));will-change:transform}
+.orbit3d__slot{
+  position:absolute;left:0;top:0;width:var(--orbit-cw);height:var(--orbit-ch);
+  margin-left:calc(var(--orbit-cw) / -2);margin-top:calc(var(--orbit-ch) / -2);
+  transform-style:preserve-3d;will-change:transform,opacity;
+}
+.orbit3d__card{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  height:100%;width:100%;overflow:hidden;background:var(--ink);color:var(--bone);
+  box-shadow:0 30px 60px -30px rgba(17,17,17,.55);
+}
+.orbit3d__media{position:absolute;inset:0}
+.orbit3d__media img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.62;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .5s}
+.orbit3d__card:hover .orbit3d__media img,.orbit3d__card:focus-visible .orbit3d__media img{transform:scale(1.06);opacity:.8}
+.orbit3d__scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.15),rgba(17,17,17,.45) 45%,rgba(17,17,17,.92))}
+.orbit3d__body{position:relative;display:block;padding:18px}
+.orbit3d__num{
+  display:block;font-family:var(--display);font-size:30px;font-weight:700;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(243,240,233,.55);margin-bottom:8px;
+}
+.orbit3d__title{display:block;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;font-size:21px;line-height:1}
+.orbit3d__note{display:block;margin-top:6px;font-size:11.5px;line-height:1.45;color:rgba(243,240,233,.72)}
+.orbit3d__arrow{
+  position:absolute;right:16px;bottom:18px;width:30px;height:30px;
+  display:grid;place-items:center;border:1px solid rgba(243,240,233,.45);border-radius:50%;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.orbit3d__card:hover .orbit3d__arrow,.orbit3d__card:focus-visible .orbit3d__arrow{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.orbit3d__nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.orbit3d__nav button{
+  width:42px;height:42px;display:grid;place-items:center;background:none;
+  border:1px solid rgba(17,17,17,.25);color:inherit;font-size:15px;line-height:1;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.orbit3d__nav button:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.orbit3d__nav button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.orbit3d__caption{margin:0;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(17,17,17,.55)}
+@media(max-width:900px){
+  .orbit3d__viewport{--orbit-r:250px;--orbit-cw:205px;--orbit-ch:268px;height:356px}
+}
+@media(max-width:640px){
+  .orbit3d__viewport{--orbit-r:186px;--orbit-cw:166px;--orbit-ch:226px;height:316px}
+  .orbit3d__body{padding:14px}
+  .orbit3d__num{font-size:24px}
+  .orbit3d__title{font-size:16px}
+  .orbit3d__note{font-size:10.5px}
+  .orbit3d__arrow{width:26px;height:26px;right:12px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){.orbit3d__viewport{cursor:default}}
+
+/* ---------------------------------------------------------- pointer tilt */
+.tiltable{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;will-change:transform}
+@media(prefers-reduced-motion:reduce){.tiltable{transition:none}}
+
+/* hero depth (progressive: only applied when the pointer script runs) */
+.hero__content,.hero__media{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.hero__content,.hero__media{transition:none}}
