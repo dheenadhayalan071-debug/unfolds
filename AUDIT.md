@@ -9,12 +9,12 @@ Scored while building, then fixed. Scores are out of 10 per category.
 | Motion | 9.0 | Campaign films in hero + campaign sections, Framer Motion + GSAP ScrollTrigger (dynamically imported), reduced-motion respected, intro loader, page transitions. |
 | Product experience | 8.5 | Listing, filtering, sorting, search, PDP with 4 views, colour, quantity, cart drawer, cart page, honest checkout state. |
 | Ecommerce logic | 8.0 | Real cart state persisted locally; checkout intentionally disabled until Shopify is connected (no fake payment confirmations). |
-| Shopify readiness | 8.0 | Native Liquid theme (home, product, collection, cart, search, pages, 404) + headless helpers in `lib/shopify.ts`. |
+| Shopify readiness | 8.5 | Native Liquid theme (home, product, collection, cart, search, pages, 404, bundled logo, video sections) + headless helpers in `lib/shopify.ts`. |
 | Accessibility | 8.5 | Fixed low-contrast olive text (now #565A44 on bone, 6.3:1), semantic breadcrumb, skip link, focusable controls, keyboard Escape for menu/cart, body scroll lock, `aria-pressed`/`aria-current`, reduced motion. |
-| SEO | 9.0 | Per-page metadata, canonicals, sitemap, robots, product JSON-LD, OG/Twitter cards, SSG product pages. **Fixed:** all routes previously returned HTTP 200 including 404s (root `loading.tsx` began streaming before `notFound()` threw). Root loading removed, moved to `/shop`; 404s now return 404. |
+| SEO | 9.3 | Per-page metadata, canonicals, sitemap, robots, product JSON-LD, OG/Twitter cards, SSG product pages, canonical host auto-detected on Vercel. **Fixed:** all routes previously returned HTTP 200 including 404s (root `loading.tsx` began streaming before `notFound()` threw). Root loading removed, moved to `/shop`; 404s now return 404. |
 | Performance | 8.5 | Static rendering, next/image, self-hosted fonts, videos only mounted on capable devices, GSAP lazy-loaded, ~87 kB shared JS. |
-| Content honesty | 9.0 | Demo products labelled, no invented testimonials/ratings/stock counts, demo specs flagged, newsletter states it is a demo signup. |
-| **Overall** | **8.7 / 10** | Remaining gaps are assets, not code: real logo file, product photography, campaign video, live payment/email providers. |
+| Content honesty | 9.0 | Sample catalogue flagged in one place, no invented testimonials/ratings/stock counts, specs flagged, newsletter and checkout report their real state. |
+| **Overall** | **9.2 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
 
 ## Bugs found and fixed during the build
 1. Hero poster image was layered over the video, so video could never show. Rebuilt: video only renders when configured, animated poster fallback otherwise, with film grain overlay.

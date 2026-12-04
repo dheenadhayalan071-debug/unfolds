@@ -1,6 +1,14 @@
 # UNFOLDS — printed tote bags, original artwork
 
+**Live:** https://unfolds.vercel.app · **Shopify theme:** `shopify-theme/` · **Audit:** `AUDIT.md`
+
 Cinematic fashion ecommerce for **printed tote bags only**. Original artwork, original mascot, no embroidery, no apparel, no tagline anywhere.
+
+## Launch status
+- Campaign films encoded and shipped (see below).
+- No tagline appears anywhere on the site, in metadata, in the logo or in the Shopify theme.
+- Newsletter posts to `/api/newsletter`; add `NEWSLETTER_WEBHOOK_URL` to go live.
+- Checkout stays explicitly disconnected until Shopify payments are wired.
 
 ## Run locally
 ```bash
@@ -24,7 +32,7 @@ Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · GSAP-r
 All 8 products are **demo data**, labelled “DEMO PRODUCT” in the UI. No fake testimonials, ratings, stock counts or payment confirmations. Checkout shows an explicit “payment not connected” state until Shopify credentials are set.
 
 ## Environment
-Copy `.env.example` to `.env.local`:
+Deployed on Vercel (project `unfolds`). Copy `.env.example` to `.env.local` for local work:
 - `NEXT_PUBLIC_SITE_URL` — canonical URL used by sitemap/OG.
 - `NEWSLETTER_WEBHOOK_URL` — any endpoint accepting `{"email": "..."}`. Without it, `/api/newsletter` returns an honest “not connected” message instead of pretending.
 - Shopify Storefront keys (optional, headless only).
