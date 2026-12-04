@@ -12,6 +12,7 @@ import Accordion from "@/components/Accordion";
 import RelatedRail from "@/components/RelatedRail";
 import StickyBuyBar from "@/components/StickyBuyBar";
 import SplitText from "@/components/SplitText";
+import Tote3D from "@/components/Tote3D";
 
 const SWATCH: Record<string, string> = {
   Natural: "#E9E4D8",
@@ -199,6 +200,33 @@ export default function ProductView({ product }: { product: Product }) {
             />
           </div>
         </div>
+
+        <motion.section
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-20 border-t border-ink/12 pt-12"
+          aria-label="360 degree view"
+        >
+          <div className="grid gap-10 md:grid-cols-2 md:items-center">
+            <div>
+              <p className="eyebrow text-oliveInk">360° object</p>
+              <h2 className="display-xl mt-3 text-3xl md:text-4xl">
+                TURN IT
+                <br />
+                AROUND.
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-smoke">
+                Front print, back panel, gusset and handle — drag the bag to see how it is built. Same canvas from every angle, and never a stitch of embroidery.
+              </p>
+              <p className="mt-5 text-[10px] uppercase tracking-[0.28em] text-smoke/50">{p.dimensions} · {p.material}</p>
+            </div>
+            <div className="relative overflow-hidden border border-ink/12 bg-[#EDE7DA] px-4 py-6">
+              <Tote3D product={p} />
+            </div>
+          </div>
+        </motion.section>
 
         <motion.section
           initial={{ opacity: 0, y: 24 }}

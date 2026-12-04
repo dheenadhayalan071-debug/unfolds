@@ -53,6 +53,13 @@ Set the Storefront keys above, then map Storefront API products into the `Produc
 - **Campaign film (done):** `public/videos/hero.mp4` (1600×900, 17.6 s, 2.3 MB) and `public/videos/campaign.mp4` (1280×720, 15.9 s, 1.7 MB) ship with the build — H.264, silent, `+faststart`, poster fallbacks, and mobile/data-saver gating so nothing stalls on a slow connection.
 - **Product photography:** products render as original SVG totes (`components/ToteVisual.tsx`) so every card is unique and on-brand; replace with real shots under `/public/images/products/` when the shoot is ready.
 
+## 3D & immersion
+- A draggable CSS-3D tote (front, back, gussets, handles) on the product page and homepage spotlight.
+- A 3D carousel of the five collection worlds — drag, arrows, or let it drift.
+- Pointer-depth hero: the composition leans toward the cursor, the headline sits forward of the film.
+- Hand-written WebGL ink shader behind the manifesto, with a CSS gradient fallback.
+- See `BLUEPRINT-3D.md` for the system, geometry, performance budget and roadmap.
+
 ## Experience layer
 - Lenis smooth scroll, custom cursor with contextual labels, magnetic buttons, marquees.
 - GSAP-pinned horizontal campaign index; Framer Motion masked type reveals and parallax.

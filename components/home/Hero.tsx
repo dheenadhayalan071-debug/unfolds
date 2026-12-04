@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowDown, ArrowRight, Play } from "lucide-react";
 import AmbientVideo from "@/components/AmbientVideo";
@@ -19,12 +19,34 @@ export default function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0]);
 
+  /* pointer depth: the whole hero leans a couple of degrees toward the cursor,
+     and the headline sits forward of the film on its own Z plane */
+  const pX = useMotionValue(0);
+  const pY = useMotionValue(0);
+  const sX = useSpring(pX, { stiffness: 55, damping: 18, mass: 0.6 });
+  const sY = useSpring(pY, { stiffness: 55, damping: 18, mass: 0.6 });
+  const tiltY = useTransform(sX, [-1, 1], [-3.2, 3.2]);
+  const tiltX = useTransform(sY, [-1, 1], [2.4, -2.4]);
+
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduce || e.pointerType === "touch") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    pX.set(((e.clientX - rect.left) / rect.width - 0.5) * 2);
+    pY.set(((e.clientY - rect.top) / rect.height - 0.5) * 2);
+  };
+  const onPointerLeave = () => {
+    pX.set(0);
+    pY.set(0);
+  };
+
   return (
     <section
       ref={ref}
       data-hero-dark
       className="grain relative min-h-[100svh] overflow-hidden bg-ink text-bone"
       aria-label="Campaign hero"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
     >
       <motion.div style={{ y }} className="absolute inset-0">
         <AmbientVideo src={BRAND.heroVideo} poster={BRAND.heroPoster} priority imageClassName="opacity-75" />
@@ -40,9 +62,10 @@ export default function Hero() {
         </span>
       </div>
 
+      <div className="scene relative z-10">
       <motion.div
-        style={{ opacity: fade }}
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-24 pt-32 md:px-8"
+        style={{ opacity: fade, rotateX: tiltX, rotateY: tiltY, transformStyle: "preserve-3d" }}
+        className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-24 pt-32 md:px-8"
       >
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -53,7 +76,7 @@ export default function Hero() {
           {BRAND.descriptor}
         </motion.p>
 
-        <h1 className="mt-5">
+        <h1 className="mt-5 [transform:translateZ(48px)]">
           {[
             { text: "THE FIRST", outline: false },
             { text: "DROP.", outline: true },
@@ -71,7 +94,7 @@ export default function Hero() {
           ))}
         </h1>
 
-        <div className="mt-7 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mt-7 flex flex-col gap-6 [transform:translateZ(22px)] md:flex-row md:items-end md:justify-between">
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -130,6 +153,7 @@ export default function Hero() {
           <span>01 / 12</span>
         </motion.div>
       </motion.div>
+      </div>
 
       {/* rotating seal */}
       <div className="pointer-events-none absolute right-6 top-28 hidden lg:block">
