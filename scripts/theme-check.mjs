@@ -131,7 +131,7 @@ for (const f of files.filter((f) => f.endsWith(".liquid"))) {
     if (!has(`snippets/${m[1]}.liquid`)) problems.push(`${f}: render '${m[1]}' -> snippets/${m[1]}.liquid missing`);
   for (const m of src.matchAll(/\{%-?\s*section\s+['"]([^'"]+)['"]/g))
     if (!has(`sections/${m[1]}.liquid`)) problems.push(`${f}: section '${m[1]}' -> sections/${m[1]}.liquid missing`);
-  for (const m of src.matchAll(/['"]([A-Za-z0-9_\-./]+\.(?:png|jpe?g|svg|webp|css|js|woff2|mp4))['"]\s*\|\s*asset_url/g))
+  for (const m of src.matchAll(/['"]([A-Za-z0-9_\-./]+\.(?:png|jpe?g|svg|webp|css|js|woff2|mp4))['"]\s*\|\s*asset_(?:img_)?url/g))
     if (!has(`assets/${m[1]}`)) problems.push(`${f}: asset '${m[1]}' not found in assets/`);
 }
 

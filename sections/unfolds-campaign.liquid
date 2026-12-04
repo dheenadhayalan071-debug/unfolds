@@ -10,6 +10,14 @@
       {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', alt: campaign_alt }}
     </div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.5),rgba(17,17,17,.85))"></div>
+  {%- else -%}
+    <div style="position:absolute;inset:0">
+      <video class="campaign__video" autoplay loop muted playsinline preload="none"
+        poster="{{ 'campaign-02.jpg' | asset_img_url: '1600x' }}" aria-hidden="true" tabindex="-1">
+        <source src="{{ 'campaign.mp4' | asset_url }}" type="video/mp4">
+      </video>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.55),rgba(17,17,17,.88))"></div>
+    </div>
   {%- endif -%}
   <div class="wrap" style="position:relative;z-index:2;padding:100px 20px">
     <p class="eyebrow" style="color:var(--sand)">{{ section.settings.eyebrow }}</p>

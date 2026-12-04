@@ -55,6 +55,22 @@ shopify theme check --path .                     # same rules as npm run theme:c
 7. **Payments** — accept a payment provider in Shopify Payments settings. Checkout is Shopify's
    own; the theme never simulates a payment.
 
+## Bundled media
+The theme ships with its own imagery so it never renders empty — replace any of it from the
+theme editor and the bundled file stops being used:
+
+| Asset | Used by | Replace via |
+|---|---|---|
+| `hero-02.jpg` + `hero.mp4` | hero film + poster | Hero section → Poster image / Background video |
+| `campaign-02.jpg` + `campaign.mp4` | campaign film + poster | Campaign section → Campaign image / Campaign video |
+| `character-art.jpg` | character universe | Character section → Character artwork |
+| `studio-02.jpg` | print studio | Print studio section → Studio image |
+| `og-image.jpg`, `favicon.png`, `apple-touch-icon.png` | social card, browser tab, home screen | Theme settings → Brand → Logo / Favicon |
+| `brand-lockup.png`, `brand-logo.png` | header and footer wordmark | Theme settings → Brand → Logo |
+
+Films are silent H.264 with `+faststart` (2.3 MB and 1.7 MB) and are skipped under
+`prefers-reduced-motion`, where the poster still shows.
+
 ## Templates
 | Template | Contents |
 |---|---|
