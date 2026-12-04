@@ -7,17 +7,35 @@
       </div>
       <a class="link-arrow" href="{{ routes.collections_url }}">ALL COLLECTIONS →</a>
     </div>
+
+    {%- assign fallback_worlds = 'character-art.jpg,campaign-02.jpg,studio-02.jpg,hero-02.jpg,tote-flatlay.jpg' | split: ',' -%}
     <div class="collection-cards">
       {%- for block in section.blocks -%}
+        {%- assign idx = forloop.index0 | modulo: 5 -%}
+        {%- assign fallback_world = fallback_worlds[idx] -%}
         <a class="collection-card reveal" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
-          <span class="index">0{{ forloop.index }}</span>
-          <h3 class="display">{{ block.settings.title }}</h3>
-          <p>{{ block.settings.note }}</p>
+          {%- if block.settings.image -%}
+            {%- assign world_alt = block.settings.image.alt | default: block.settings.title -%}
+            {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'collection-card__img', sizes: '(min-width: 760px) 50vw, 100vw', alt: world_alt }}
+          {%- else -%}
+            <img class="collection-card__img" src="{{ fallback_world | asset_img_url: '1200x' }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="1200" height="800">
+          {%- endif -%}
+          <span class="collection-card__scrim" aria-hidden="true"></span>
+          <span class="collection-card__index" aria-hidden="true">0{{ forloop.index }}</span>
+          <span class="collection-card__body">
+            <span class="collection-card__kicker">World 0{{ forloop.index }}</span>
+            <h3 class="display">{{ block.settings.title }}</h3>
+            <p>{{ block.settings.note }}</p>
+          </span>
+          <span class="collection-card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
         </a>
       {%- endfor -%}
     </div>
   </div>
 </section>
+
 {% schema %}
 {
   "name": "UNFOLDS Collections",
@@ -33,10 +51,22 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "CHARACTER CLUB" },
         { "type": "text", "id": "note", "label": "Note", "default": "Where the Unexpected lives." },
-        { "type": "url", "id": "link", "label": "Link" }
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Background image", "info": "Leave empty to use a bundled campaign still." }
       ]
     }
   ],
-  "presets": [{ "name": "UNFOLDS Collections" }]
+  "presets": [
+    {
+      "name": "UNFOLDS Collections",
+      "blocks": [
+        { "type": "world" },
+        { "type": "world", "settings": { "title": "OFFBEAT", "note": "Odd shapes, honest humour." } },
+        { "type": "world", "settings": { "title": "LITTLE THINGS", "note": "Small prints, big personality." } },
+        { "type": "world", "settings": { "title": "AFTER HOURS", "note": "Made for late-night wanderers." } },
+        { "type": "world", "settings": { "title": "CULTURE STUDIES", "note": "Observations from the everyday." } }
+      ]
+    }
+  ]
 }
 {% endschema %}

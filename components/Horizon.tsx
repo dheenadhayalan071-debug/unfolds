@@ -85,7 +85,7 @@ export default function Horizon({ items }: { items: HorizonItem[] }) {
       className="relative overflow-hidden bg-ink text-bone"
       aria-labelledby="horizon-title"
     >
-      <div className="flex min-h-[100svh] flex-col justify-center py-20 md:py-0">
+      <div className="flex flex-col justify-center py-16 md:min-h-[100svh] md:py-0">
         <div className="mx-auto flex w-full max-w-7xl items-end justify-between gap-6 px-5 md:px-8">
           <div>
             <p className="eyebrow text-sand">The campaign index</p>
@@ -100,23 +100,23 @@ export default function Horizon({ items }: { items: HorizonItem[] }) {
           </p>
         </div>
 
-        <div className="mt-12 w-full overflow-x-auto pb-4 no-scrollbar md:overflow-visible">
+        <div className="no-scrollbar mt-8 w-full snap-x snap-mandatory overflow-x-auto pb-4 md:mt-12 md:snap-none md:overflow-visible">
           <div
             ref={track}
-            className="flex w-max gap-4 px-5 will-change-transform md:gap-6 md:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] md:pr-24"
+            className="flex w-max gap-3 px-5 will-change-transform md:gap-6 md:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] md:pr-24"
           >
             {items.map((item) => (
               <figure
                 key={item.title}
-                className="group relative w-[78vw] shrink-0 sm:w-[54vw] md:w-[38vw] lg:w-[30vw]"
+                className="group relative w-[84vw] shrink-0 snap-start sm:w-[54vw] md:w-[38vw] lg:w-[30vw]"
                 data-cursor="FRAME"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-smoke">
+                <div className="relative aspect-[3/2] overflow-hidden bg-smoke sm:aspect-[4/5]">
                   <Image
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes="(max-width: 768px) 78vw, 38vw"
+                    sizes="(max-width: 640px) 84vw, (max-width: 768px) 54vw, 38vw"
                     className="object-cover opacity-90 transition duration-[900ms] group-hover:scale-[1.04] group-hover:opacity-100"
                   />
                   <span className="absolute left-3 top-3 text-[10px] tracking-[0.3em] text-bone/80">{item.index}</span>
@@ -130,8 +130,9 @@ export default function Horizon({ items }: { items: HorizonItem[] }) {
                 </figcaption>
               </figure>
             ))}
-            <div className="hidden w-40 shrink-0 items-end pb-16 md:flex">
-              <p className="text-[10px] uppercase leading-relaxed tracking-[0.3em] text-bone/40">
+            <div className="flex w-24 shrink-0 items-center pb-6 md:w-40 md:items-end md:pb-16">
+              <p className="text-[10px] uppercase leading-relaxed tracking-[0.3em] text-bone/40 md:hidden">Swipe →</p>
+              <p className="hidden text-[10px] uppercase leading-relaxed tracking-[0.3em] text-bone/40 md:block">
                 End of
                 <br />
                 the reel
