@@ -53,6 +53,15 @@ Set the Storefront keys above, then map Storefront API products into the `Produc
 - **Campaign film (done):** `public/videos/hero.mp4` (1600×900, 17.6 s, 2.3 MB) and `public/videos/campaign.mp4` (1280×720, 15.9 s, 1.7 MB) ship with the build — H.264, silent, `+faststart`, poster fallbacks, and mobile/data-saver gating so nothing stalls on a slow connection.
 - **Product photography:** products render as original SVG totes (`components/ToteVisual.tsx`) so every card is unique and on-brand; replace with real shots under `/public/images/products/` when the shoot is ready.
 
+## Experience layer
+- Lenis smooth scroll, custom cursor with contextual labels, magnetic buttons, marquees.
+- GSAP-pinned horizontal campaign index; Framer Motion masked type reveals and parallax.
+- ⌘K command palette (products, collections, pages) with full keyboard control.
+- Product gallery with pointer zoom, full-screen viewer and a sticky mobile buy bar.
+- Sticky shop filtering with availability + collection counts, sort and layout toggle.
+- Editorial cart page, animated drawer, mascot-backed 404/500 states.
+- Every effect is gated behind `prefers-reduced-motion` and degrades to a static layout.
+
 ## Shopify theme (native)
 The Shopify theme lives at the **repository root** — `layout/`, `templates/`, `sections/`,
 `snippets/`, `assets/`, `config/`, `locales/` — because Shopify's GitHub integration only
