@@ -5,6 +5,12 @@
     {%- elsif section.settings.image -%}
       {%- assign hero_alt = section.settings.image.alt | default: shop.name -%}
       {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', alt: hero_alt }}
+    {%- else -%}
+      {%- comment -%} Bundled campaign film ships with the theme until the merchant picks their own. {%- endcomment -%}
+      <video class="hero__video" autoplay loop muted playsinline preload="metadata"
+        poster="{{ 'hero-02.jpg' | asset_img_url: '1800x' }}" aria-hidden="true" tabindex="-1">
+        <source src="{{ 'hero.mp4' | asset_url }}" type="video/mp4">
+      </video>
     {%- endif -%}
   </div>
   <div class="hero__content">

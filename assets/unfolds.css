@@ -235,3 +235,8 @@ section{position:relative}
 .password__form{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;justify-content:center}
 .password__form input{flex:1;min-width:200px;border-color:rgba(243,240,233,.45);color:var(--bone)}
 .password__error{width:100%;color:var(--sand);font-size:13px;margin:6px 0 0}
+
+/* bundled media fallbacks (replaced by the merchant's own imagery in the editor) */
+.hero__video,.campaign__video{width:100%;height:100%;object-fit:cover;display:block}
+.product__placeholder{width:100%;height:auto;display:block;background:rgba(17,17,17,.05)}
+@media(prefers-reduced-motion:reduce){.hero__video,.campaign__video{display:none}}

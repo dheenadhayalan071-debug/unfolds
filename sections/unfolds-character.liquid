@@ -6,12 +6,14 @@
       <p style="color:rgba(243,240,233,.78);max-width:460px">{{ section.settings.copy }}</p>
       <a class="btn btn--light" style="margin-top:26px" href="{{ section.settings.link | default: routes.all_products_collection_url }}">SHOP CHARACTER CLUB</a>
     </div>
-    {%- if section.settings.image -%}
-      <div style="position:relative;aspect-ratio:4/3;overflow:hidden">
+    <div style="position:relative;aspect-ratio:4/3;overflow:hidden">
+      {%- if section.settings.image -%}
         {%- assign character_alt = section.settings.image.alt | default: 'Original UNFOLDS character artwork' -%}
         {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 900px) 100vw, 50vw', alt: character_alt }}
-      </div>
-    {%- endif -%}
+      {%- else -%}
+        <img src="{{ 'character-art.jpg' | asset_img_url: '1200x' }}" alt="Original UNFOLDS character artwork" width="1200" height="900" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+      {%- endif -%}
+    </div>
   </div>
 </section>
 <style>#shopify-section-{{ section.id }} .wrap{grid-template-columns:1fr}@media(min-width:900px){#shopify-section-{{ section.id }} .wrap{grid-template-columns:1fr 1fr}}</style>
