@@ -1,0 +1,79 @@
+<section class="rail pad" aria-labelledby="rail-{{ section.id }}">
+  <div class="wrap rail__head">
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display" id="rail-{{ section.id }}">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="rail__nav">
+      <button type="button" data-rail-prev aria-label="Scroll the campaign index backwards">&#8592;</button>
+      <button type="button" data-rail-next aria-label="Scroll the campaign index forwards">&#8594;</button>
+    </div>
+  </div>
+
+  <div class="rail__track" data-rail tabindex="0" role="group" aria-label="{{ section.settings.heading | escape }}">
+    {%- assign fallback_frames = 'hero-02.jpg,campaign-02.jpg,studio-02.jpg,character-art.jpg,tote-flatlay.jpg' | split: ',' -%}
+    {%- for block in section.blocks -%}
+      {%- assign idx = forloop.index0 | modulo: 5 -%}
+      {%- assign fallback_frame = fallback_frames[idx] -%}
+      <figure class="rail__frame" {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}
+          {%- assign frame_alt = block.settings.image.alt | default: block.settings.label -%}
+          {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 1100px) 34vw, (min-width: 760px) 46vw, 78vw', alt: frame_alt }}
+        {%- else -%}
+          <img src="{{ fallback_frame | asset_img_url: '1000x' }}" alt="{{ block.settings.label | escape }}" loading="lazy" width="1000" height="1250">
+        {%- endif -%}
+        <figcaption>
+          <span class="rail__num">0{{ forloop.index }}</span>
+          <span class="rail__label">{{ block.settings.label }}</span>
+          <span class="rail__note">{{ block.settings.note }}</span>
+        </figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+
+  <div class="wrap">
+    <p class="rail__hint">{{ section.settings.hint }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UNFOLDS Campaign rail",
+  "tag": "section",
+  "class": "unfolds-campaign-rail",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The campaign index" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "EVERY FRAME UNFOLDS." },
+    {
+      "type": "text",
+      "id": "hint",
+      "label": "Hint",
+      "default": "Drag, swipe or use the arrows — the index travels sideways."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "frame",
+      "name": "Frame",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "After dark" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Sun-spiral tote, night street" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use a bundled campaign still." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UNFOLDS Campaign rail",
+      "blocks": [
+        { "type": "frame", "settings": { "label": "After dark", "note": "Sun-spiral tote, night street" } },
+        { "type": "frame", "settings": { "label": "Two of a kind", "note": "Canvas in motion" } },
+        { "type": "frame", "settings": { "label": "In the studio", "note": "Ink, screens, canvas" } },
+        { "type": "frame", "settings": { "label": "The Unexpected", "note": "Original character art" } },
+        { "type": "frame", "settings": { "label": "The weave", "note": "Print surface, macro" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -144,4 +144,62 @@
   } else {
     $$(".reveal").forEach((el) => el.classList.add("is-in"));
   }
+
+  /* manifesto — light each word up as the paragraph crosses the viewport */
+  const manifesto = $("[data-manifesto]");
+  if (manifesto) {
+    const raw = manifesto.textContent.trim();
+    if (raw) {
+      manifesto.innerHTML = raw
+        .split(/\s+/)
+        .map((w) => `<span class="word">${esc(w)}</span>`)
+        .join(" ");
+      const words = $$(".word", manifesto);
+      if (reduce) {
+        words.forEach((w) => w.classList.add("is-on"));
+      } else {
+        let queued = false;
+        const paint = () => {
+          queued = false;
+          const rect = manifesto.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const total = rect.height + vh * 0.45;
+          const passed = vh * 0.85 - rect.top;
+          const p = Math.max(0, Math.min(1, passed / total));
+          const upto = Math.ceil(p * words.length);
+          words.forEach((w, i) => w.classList.toggle("is-on", i < upto));
+        };
+        const onScroll = () => {
+          if (queued) return;
+          queued = true;
+          window.requestAnimationFrame(paint);
+        };
+        paint();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+      }
+    }
+  }
+
+  /* campaign rail — arrow controls that respect reduced motion and stop at the ends */
+  const rail = $("[data-rail]");
+  if (rail) {
+    const stepSize = () => {
+      const first = rail.querySelector(".rail__frame");
+      return first ? first.getBoundingClientRect().width + 18 : Math.round(rail.clientWidth * 0.8);
+    };
+    const prev = $("[data-rail-prev]");
+    const next = $("[data-rail-next]");
+    const go = (dir) => rail.scrollBy({ left: dir * stepSize(), behavior: reduce ? "auto" : "smooth" });
+    if (prev) prev.addEventListener("click", () => go(-1));
+    if (next) next.addEventListener("click", () => go(1));
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      if (prev) prev.disabled = rail.scrollLeft <= 2;
+      if (next) next.disabled = rail.scrollLeft >= max;
+    };
+    rail.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  }
 })();
