@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "theme:check": "node scripts/theme-check.mjs",
-    "theme:zip": "cd shopify-theme && rm -f ../unfolds-theme.zip && zip -qr ../unfolds-theme.zip . -x \"README.md\" && echo \"unfolds-theme.zip written\""
+    "theme:zip": "rm -f unfolds-theme.zip && zip -qr unfolds-theme.zip assets config layout locales sections snippets templates && echo 'unfolds-theme.zip ready \u2014 Admin \u2192 Themes \u2192 Upload theme'"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

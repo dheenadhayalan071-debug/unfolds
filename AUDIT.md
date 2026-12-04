@@ -17,7 +17,7 @@ Scored while building, then fixed. Scores are out of 10 per category.
 | **Overall** | **9.3 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
 
 ## Theme validity (verified, not assumed)
-The Liquid theme in `shopify-theme/` is checked with Shopify's official engine (`@shopify/theme-check-node`, the same rule set `shopify theme check` and the Theme Store run) on every `npm run theme:check`:
+The Liquid theme at the repository root is checked with Shopify's official engine (`@shopify/theme-check-node`, the same rule set `shopify theme check` and the Theme Store run) on every `npm run theme:check`:
 
 ```
 theme-check: 0 offense(s) · structural: 0 error(s) · 64 files

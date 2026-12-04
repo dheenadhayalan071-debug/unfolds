@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * Validates shopify-theme/ with Shopify's own theme-check engine (the same
- * checks the Theme Store and `shopify theme check` run) plus the structural
- * rules theme-check does not cover: required files, JSON templates vs section
- * schemas, and asset references.
+ * Validates the Shopify theme that lives at the repository root with Shopify's
+ * own theme-check engine (the same checks the Theme Store and
+ * `shopify theme check` run) plus the structural rules theme-check does not
+ * cover: required files, JSON templates vs section schemas, and asset
+ * references. Shopify's GitHub integration requires the theme at the repo
+ * root, so the Liquid theme and the Next.js storefront share this checkout.
  *
  *   npm run theme:check
  *
@@ -14,7 +16,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { check } from "@shopify/theme-check-node";
 
-const ROOT = path.resolve("shopify-theme");
+const ROOT = process.cwd();
+const THEME_DIRS = ["assets", "config", "layout", "locales", "sections", "snippets", "templates"];
 const SEVERITY = { 0: "ERROR", 1: "WARN ", 2: "INFO " };
 const problems = [];
 
@@ -59,11 +62,11 @@ for (const f of REQUIRED) if (!fs.existsSync(path.join(ROOT, f))) problems.push(
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    e.isDirectory() ? walk(p, out) : out.push(path.relative(ROOT, p));
+    e.isDirectory() ? walk(p, out) : out.push(path.relative(ROOT, p).split(path.sep).join("/"));
   }
   return out;
 };
-const files = walk(ROOT);
+const files = THEME_DIRS.flatMap((d) => (fs.existsSync(path.join(ROOT, d)) ? walk(path.join(ROOT, d)) : []));
 const has = (f) => files.includes(f);
 
 // theme_info + unique setting ids
