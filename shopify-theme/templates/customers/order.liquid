@@ -1,0 +1,59 @@
+{% layout 'theme' %}
+<div class="wrap pad" style="max-width:880px">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.account_url }}">ACCOUNT</a> / <span aria-current="page">{{ order.name }}</span>
+  </nav>
+
+  <p class="eyebrow" style="margin-top:22px">Order {{ order.name }}</p>
+  <h1 class="display" style="font-size:clamp(30px,5vw,52px);margin:12px 0 6px">PLACED {{ order.created_at | date: '%d %B %Y' }}.</h1>
+  <p class="muted">{{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+
+  <table class="cart-table">
+    <thead>
+      <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Qty</th><th scope="col">Total</th></tr>
+    </thead>
+    <tbody>
+      {%- for line_item in order.line_items -%}
+        <tr>
+          <th scope="row">
+            {%- if line_item.url -%}<a href="{{ line_item.url }}">{{ line_item.title }}</a>{%- else -%}{{ line_item.title }}{%- endif -%}
+            {%- unless line_item.variant.title contains 'Default' -%}
+              <div class="muted" style="font-size:13px">{{ line_item.variant.title }}</div>
+            {%- endunless -%}
+          </th>
+          <td>{{ line_item.price | money }}</td>
+          <td>{{ line_item.quantity }}</td>
+          <td>{{ line_item.final_line_price | money }}</td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+
+  <div class="cart-total"><span>SUBTOTAL</span><span>{{ order.subtotal_price | money }}</span></div>
+  {%- for shipping_method in order.shipping_methods -%}
+    <div class="cart-total"><span>SHIPPING ({{ shipping_method.title }})</span><span>{{ shipping_method.price | money }}</span></div>
+  {%- endfor -%}
+  {%- for tax_line in order.tax_lines -%}
+    <div class="cart-total"><span>TAX ({{ tax_line.title }} {{ tax_line.rate_percentage }}%)</span><span>{{ tax_line.price | money }}</span></div>
+  {%- endfor -%}
+  <div class="cart-total" style="border-top:2px solid var(--ink)"><span>TOTAL</span><span>{{ order.total_price | money }} {{ order.currency }}</span></div>
+
+  <div style="display:grid;gap:32px;margin-top:44px">
+    <div>
+      <h2 class="display" style="font-size:22px">SHIPPING ADDRESS</h2>
+      <p class="muted">{{ order.shipping_address | format_address }}</p>
+    </div>
+    {%- if order.billing_address -%}
+      <div>
+        <h2 class="display" style="font-size:22px">BILLING ADDRESS</h2>
+        <p class="muted">{{ order.billing_address | format_address }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if order.cancelled -%}
+    <div class="notice" role="status">This order was cancelled on {{ order.cancelled_at | date: '%d %B %Y' }}{% if order.cancel_reason_label != blank %} — {{ order.cancel_reason_label }}{% endif %}.</div>
+  {%- endif -%}
+
+  <p style="margin-top:36px"><a class="btn btn--ghost" href="{{ routes.account_url }}">← BACK TO ACCOUNT</a></p>
+</div>

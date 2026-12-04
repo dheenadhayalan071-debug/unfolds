@@ -1,4 +1,4 @@
-# UNfolds — build audit (self-assessed)
+# UNFOLDS — build audit (self-assessed)
 
 Scored while building, then fixed. Scores are out of 10 per category.
 
@@ -9,12 +9,24 @@ Scored while building, then fixed. Scores are out of 10 per category.
 | Motion | 9.0 | Campaign films in hero + campaign sections, Framer Motion + GSAP ScrollTrigger (dynamically imported), reduced-motion respected, intro loader, page transitions. |
 | Product experience | 8.5 | Listing, filtering, sorting, search, PDP with 4 views, colour, quantity, cart drawer, cart page, honest checkout state. |
 | Ecommerce logic | 8.0 | Real cart state persisted locally; checkout intentionally disabled until Shopify is connected (no fake payment confirmations). |
-| Shopify readiness | 8.5 | Native Liquid theme (home, product, collection, cart, search, pages, 404, bundled logo, video sections) + headless helpers in `lib/shopify.ts`. |
+| Shopify readiness | 9.5 | Native Liquid theme: every required template, all 7 customer-account templates, password page, gift card, blog + article, cart/search/collection/404, self-hosted fonts, `theme_info`, presets on every addable section. **Verified with Shopify's own theme-check engine: 0 offenses.** Also headless helpers in `lib/shopify.ts`. |
 | Accessibility | 8.5 | Fixed low-contrast olive text (now #565A44 on bone, 6.3:1), semantic breadcrumb, skip link, focusable controls, keyboard Escape for menu/cart, body scroll lock, `aria-pressed`/`aria-current`, reduced motion. |
 | SEO | 9.3 | Per-page metadata, canonicals, sitemap, robots, product JSON-LD, OG/Twitter cards, SSG product pages, canonical host auto-detected on Vercel. **Fixed:** all routes previously returned HTTP 200 including 404s (root `loading.tsx` began streaming before `notFound()` threw). Root loading removed, moved to `/shop`; 404s now return 404. |
 | Performance | 8.5 | Static rendering, next/image, self-hosted fonts, videos only mounted on capable devices, GSAP lazy-loaded, ~87 kB shared JS. |
 | Content honesty | 9.0 | Sample catalogue flagged in one place, no invented testimonials/ratings/stock counts, specs flagged, newsletter and checkout report their real state. |
-| **Overall** | **9.2 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
+| **Overall** | **9.3 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
+
+## Theme validity (verified, not assumed)
+The Liquid theme in `shopify-theme/` is checked with Shopify's official engine (`@shopify/theme-check-node`, the same rule set `shopify theme check` and the Theme Store run) on every `npm run theme:check`:
+
+```
+theme-check: 0 offense(s) · structural: 0 error(s) · 64 files
+✓ theme is structurally complete and passes every Shopify theme-check rule.
+```
+
+Structural rules the theme-check engine does not cover are checked alongside it: required-file presence, JSON templates vs. section schemas (settings and block types must be declared), `render`/`section`/`asset_url` references, `theme_info` metadata, and balanced block tags. Filename/JSON errors, undeclared settings and dangling section references all fail the command.
+
+Files added to make it a complete, uploadable theme: `layout/password.liquid` (with `sections/main-password.liquid` + `templates/password.json`), `templates/gift_card.liquid`, `templates/blog.json` + `templates/article.json` (with `main-blog` / `main-article` sections), and all seven `templates/customers/*` (account, activate, addresses, login, order, register, reset password).
 
 ## Bugs found and fixed during the build
 1. Hero poster image was layered over the video, so video could never show. Rebuilt: video only renders when configured, animated poster fallback otherwise, with film grain overlay.
@@ -33,5 +45,6 @@ Scored while building, then fixed. Scores are out of 10 per category.
 ## Known gaps (require business input, deliberately not faked)
 - **Logo — resolved.** The supplied artwork is integrated as the brand mark (tagline excluded, as instructed). Original raster was 1328×1472 with a cream background; it was keyed to transparency, colour-flattened to the measured brand orange `#D96929` to remove JPEG speckle/fringe, upscaled 2×, and exported as lockup/stacked/mark/wordmark PNGs plus app icons and a social card.
 - Product photography: original SVG tote renders + AI-generated placeholder lifestyle imagery.
+- Shopify theme not yet installed on a live store (no store connected in this session) — validity is proven by the official checker, but a real install is the last unrun test.
 - Campaign video: **resolved** — two cinematic MP4s shipped and wiring to `BRAND.heroVideo` / `BRAND.campaignVideo`.
 - Live payments and newsletter provider: checkout shows an explicit "not connected" state.

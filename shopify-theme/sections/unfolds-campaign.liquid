@@ -6,7 +6,8 @@
     </div>
   {%- elsif section.settings.image -%}
     <div style="position:absolute;inset:0">
-      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', alt: section.settings.image.alt | default: 'UNfolds campaign' }}
+      {%- assign campaign_alt = section.settings.image.alt | default: 'UNFOLDS campaign' -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', alt: campaign_alt }}
     </div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.5),rgba(17,17,17,.85))"></div>
   {%- endif -%}
@@ -18,7 +19,7 @@
 </section>
 {% schema %}
 {
-  "name": "UNfolds Campaign",
+  "name": "UNFOLDS Campaign",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Campaign film" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "ART YOU CAN CARRY." },
@@ -26,6 +27,6 @@
     { "type": "image_picker", "id": "image", "label": "Campaign image / poster" },
     { "type": "video", "id": "video", "label": "Campaign video (optional, muted loop)" }
   ],
-  "presets": [{ "name": "UNfolds Campaign" }]
+  "presets": [{ "name": "UNFOLDS Campaign" }]
 }
 {% endschema %}

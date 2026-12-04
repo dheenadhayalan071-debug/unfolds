@@ -1,0 +1,32 @@
+{% layout 'theme' %}
+<div class="wrap pad" style="max-width:560px">
+  <p class="eyebrow">Account</p>
+  <h1 class="display" style="font-size:clamp(34px,6vw,64px);margin:12px 0 26px">CREATE AN ACCOUNT.</h1>
+
+  {%- form 'create_customer', class: 'customer-form' -%}
+    {%- if form.errors -%}
+      <div class="notice" role="alert">{{ form.errors | default_errors }}</div>
+    {%- endif -%}
+    <div class="form-row">
+      <label for="register-first">First name</label>
+      <input type="text" name="customer[first_name]" id="register-first" autocomplete="given-name">
+    </div>
+    <div class="form-row">
+      <label for="register-last">Last name</label>
+      <input type="text" name="customer[last_name]" id="register-last" autocomplete="family-name">
+    </div>
+    <div class="form-row">
+      <label for="register-email">Email</label>
+      <input type="email" name="customer[email]" id="register-email" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+    </div>
+    <div class="form-row">
+      <label for="register-password">Password</label>
+      <input type="password" name="customer[password]" id="register-password" autocomplete="new-password" required>
+    </div>
+    <button class="btn" type="submit">CREATE ACCOUNT</button>
+  {%- endform -%}
+
+  <p class="muted" style="margin-top:28px">
+    Already have an account? <a href="{{ routes.account_login_url }}" style="text-decoration:underline">Sign in</a>
+  </p>
+</div>

@@ -26,10 +26,10 @@ Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · GSAP-r
 - **Collections** — 5 concepts; empty ones honestly say “still in the studio”.
 - **Character system** — original mascot “The Unexpected” (name configurable in `lib/brand.ts`), SVG expressions + tote prints.
 - **Product visuals** — original SVG tote renderer (`components/ToteVisual.tsx`). Swap in real photos under `public/images/` when shoots exist.
-- **Shopify** — headless-ready (`lib/shopify.ts`) + native Liquid theme in `shopify-theme/`.
+- **Shopify** — headless-ready (`lib/shopify.ts`) + a complete native Liquid theme in `shopify-theme/`, validated with Shopify's own theme-check engine (`npm run theme:check` → 0 offenses).
 
 ## Demo data honesty
-All 8 products are **demo data**, labelled “DEMO PRODUCT” in the UI. No fake testimonials, ratings, stock counts or payment confirmations. Checkout shows an explicit “payment not connected” state until Shopify credentials are set.
+All 8 products are **sample data** from `lib/products.ts`, disclosed once in the catalogue note (“Sample catalogue — connect live inventory in Shopify…”) rather than stamped across every card. No fake testimonials, ratings, stock counts or payment confirmations. Checkout shows an explicit “payment not connected” state until Shopify credentials are set.
 
 ## Environment
 Deployed on Vercel (project `unfolds`). Copy `.env.example` to `.env.local` for local work:
@@ -41,7 +41,7 @@ Deployed on Vercel (project `unfolds`). Copy `.env.example` to `.env.local` for 
 Set the Storefront keys above, then map Storefront API products into the `Product` shape in `lib/products.ts`. Cart/checkout helpers are in `lib/shopify.ts`.
 
 ## Assets to replace
-- `public/images/hero-poster.jpg`, `campaign.jpg`, `studio.jpg`, `tote-flatlay.jpg`, `character-art.jpg` — AI-generated placeholders.
+- `public/images/` — `hero-poster.jpg`, `hero-02.jpg`, `campaign-02.jpg`, `studio-02.jpg`, `tote-flatlay.jpg`, `character-art.jpg` — original AI-generated placeholders, deliberately text-free so no fake brand lettering appears on the totes.
 - **Logo (done):** the supplied UNFOLDS artwork is now live. The tagline “CARRY UR STYLE” was removed at the brand’s request; the sun mark + wordmark were background-keyed, colour-flattened, upscaled and exported to `public/brand/`:
   - `unfolds-lockup.png` — horizontal header lockup
   - `unfolds-logo.png` — stacked logo (footer, intro loader)
@@ -50,10 +50,23 @@ Set the Storefront keys above, then map Storefront API products into the `Produc
   - `og-image.jpg` — social share card
   - Note: no tagline appears in any asset, page or theme.
   App icons are generated from the mark (`app/icon.png`, `app/apple-icon.png`), and the Shopify theme bundles `brand-lockup.png` / `brand-logo.png`.
-- **Campaign video:** set `heroVideo: "/videos/hero.mp4"` in `lib/brand.ts` after adding a compressed H.264 MP4 (muted, < 6 MB). Until then an animated poster with film grain is used — no broken video requests.
+- **Campaign film (done):** `public/videos/hero.mp4` (1600×900, 17.6 s, 2.3 MB) and `public/videos/campaign.mp4` (1280×720, 15.9 s, 1.7 MB) ship with the build — H.264, silent, `+faststart`, poster fallbacks, and mobile/data-saver gating so nothing stalls on a slow connection.
 - **Product photography:** products render as original SVG totes (`components/ToteVisual.tsx`) so every card is unique and on-brand; replace with real shots under `/public/images/products/` when the shoot is ready.
+
+## Shopify theme (native)
+`shopify-theme/` is a complete Online Store 2.0 theme — every required template, all seven
+classic customer-account templates, a password page, gift card, blog + article, cart, search,
+collection and 404, with self-hosted fonts and no third-party requests.
+
+```bash
+npm run theme:check   # Shopify's own theme-check engine + structural rules → 0 offenses
+npm run theme:zip     # builds unfolds-theme.zip for Admin → Themes → Upload theme
+```
+
+Setup steps (products, spec tags, collections, pages, blog, accounts, payments) are in
+`shopify-theme/README.md`.
 
 ## Quality notes
 - `AUDIT.md` — self-assessment, bugs found and fixed, and the deliberately honest gaps.
-- Demo data is labelled in UI; checkout is disabled until Shopify is connected.
+- Sample data is disclosed in copy; checkout stays disabled until Shopify is connected.
 - 404s return real 404s; all internal links verified (25 routes).

@@ -1,40 +1,76 @@
-# UNfolds — Shopify Liquid theme
+# UNFOLDS — Shopify Liquid theme
 
-A native Shopify theme that mirrors the Next.js storefront design system:
-ink `#111111`, bone `#F3F0E9`, olive `#777B62`, sand `#B7A895`, wine `#703C43`,
-Space Grotesk / Inter / Cormorant Garamond.
+A native Shopify Online Store 2.0 theme that mirrors the Next.js storefront design system:
+ink `#111111`, bone `#F3F0E9`, smoke `#292929`, olive `#777B62`, sand `#B7A895`,
+wine `#703C43`, brand orange `#D96929`; Space Grotesk / Inter / Cormorant Garamond.
+
+**Validity:** `npm run theme:check` runs Shopify's own `@shopify/theme-check-node` engine plus the
+structural rules it does not cover. Current result:
+
+```
+theme-check: 0 offense(s) · structural: 0 error(s) · 64 files
+✓ theme is structurally complete and passes every Shopify theme-check rule.
+```
 
 ## Upload to Shopify
-1. Zip the contents of this folder (`layout/`, `templates/`, `sections/`, `snippets/`, `assets/`, `config/`, `locales/`).
-2. Shopify Admin → Online Store → Themes → **Add theme → Upload theme file**.
-3. Create a collection with handle `frontpage` for the homepage drop (or re-point the section).
-4. Add your real printed tote products: title, INR price, images, colour variants, and
-   optional spec tags written as `Material : 220 GSM canvas` / `Dimensions : 38 × 40 cm`
-   (they render as the spec table on the product page). Tag demo products with `demo`
-   so they are clearly labelled.
-5. Create pages with handles `about` and `our-world` to use the custom page templates.
+```bash
+npm run theme:zip     # writes unfolds-theme.zip from shopify-theme/
+```
+Shopify Admin → Online Store → Themes → **Add theme → Upload theme file** → pick the zip.
 
-## Templates included
-| Template | Sections |
+Or with the Shopify CLI, from the repository root:
+
+```bash
+shopify theme push --path shopify-theme          # upload as a new theme
+shopify theme dev  --path shopify-theme          # live preview
+shopify theme check --path shopify-theme         # same rules as npm run theme:check
+```
+
+## Store setup after upload
+1. **Products** — create your printed tote bags: title, INR price, images (front, back, print
+   close-up, lifestyle), colour variants.
+2. **Specs** — write spec tags as `Material : 220 GSM canvas`, `Dimensions : 38 × 40 cm`,
+   `Care : Cold wash, inside out`. Any tag containing `:` renders as a row in the spec table.
+   Nothing is invented by the theme: an empty spec list stays empty.
+3. **Collections** — create a collection with handle `frontpage` for the homepage drop, then
+   CHARacter Club / Offbeat / Little Things / After Hours / Culture Studies collections. The
+   homepage collection worlds are section blocks, so they never claim stock that does not exist.
+4. **Pages** — create pages with handles `about`, `our-world` and `contact` to power the custom
+   templates and the header/footer links.
+5. **Blog** — create a blog (handle `news`) for the `blog.json` / `article.json` templates.
+6. **Accounts** — enable classic customer accounts to use the bundled account templates, or keep
+   new customer accounts (the theme links to whichever is active).
+7. **Payments** — accept a payment provider in Shopify Payments settings. Checkout is Shopify's
+   own; the theme never simulates a payment.
+
+## Templates
+| Template | Contents |
 |---|---|
-| `index.json` | hero, marquee, statement, product grid, character, collections, campaign, studio, newsletter |
-| `product.json` | gallery + thumbs, variants, spec tags, add to bag, dynamic checkout button, related products |
+| `index.json` | hero (video/poster), marquee, statement, product grid, character, collection worlds, campaign, print studio, newsletter |
+| `product.json` | gallery + thumbs, variant picker, spec tags, add to bag, dynamic checkout button, related products |
 | `collection.json` | product grid, tag filters, pagination |
 | `list-collections.json` | collection worlds |
 | `cart.json` | quantity updates, subtotal, checkout |
 | `search.json` | product search results |
 | `page.json`, `page.about.json`, `page.our-world.json` | editorial pages |
+| `blog.json`, `article.json` | studio notes, article layout, comments |
+| `customers/account, addresses, login, order, register, activate_account, reset_password` | full classic customer accounts |
+| `password.json` + `layout/password.liquid` | storefront password page |
+| `gift_card.liquid` | printable gift card (standalone, `{% layout none %}`) |
 | `404.json` | branded 404 |
 
 ## Behaviour
-- AJAX add-to-cart with a slide-out bag drawer, plus a native form fallback.
-- Live cart count, quantity changes via `/cart/change.js`.
-- Mobile full-screen menu, Escape to close, body scroll lock.
-- Scroll reveals via IntersectionObserver; disabled for `prefers-reduced-motion`.
-- All artwork/imagery is sourced from theme settings and product images — no stock photos of unrelated products.
+- AJAX add-to-cart with a slide-out bag drawer and a native form fallback; Shopify's dynamic
+  checkout button submits straight through (the JS never intercepts it).
+- Live cart count and quantity edits via `/cart/change.js`.
+- Full-screen mobile menu, Escape to close, `aria-expanded` / `aria-hidden` kept in sync, body
+  scroll lock, focus returned to the trigger.
+- Scroll reveals via IntersectionObserver, disabled under `prefers-reduced-motion`.
+- Self-hosted woff2 fonts (no third-party requests, no layout shift, no `fonts.gstatic.com`).
 
-## Notes
-- This theme prints only tote bags; nothing references embroidery or apparel.
-- Checkout is Shopify's native secure checkout — no fake payment states.
-- Customer account templates are not included; use Shopify's new customer accounts,
-  or add `templates/customers/*.liquid` before switching to classic accounts.
+## Honesty rules baked into the theme
+- Printed tote bags only — no embroidery, no apparel anywhere in the copy or the presets.
+- No fake reviews, ratings, stock counters or "X people viewing" widgets.
+- Empty collections say so ("Nothing here yet… we only list products that exist") instead of
+  showing fake products.
+- No brand tagline is used in any template, section label or default.

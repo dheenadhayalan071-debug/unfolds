@@ -1,0 +1,56 @@
+<section class="pad">
+  <div class="wrap">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="display" style="font-size:clamp(38px,7vw,80px);margin:12px 0 10px">{{ blog.title }}</h1>
+    {%- if section.settings.intro != blank -%}<p class="muted" style="max-width:560px">{{ section.settings.intro }}</p>{%- endif -%}
+
+    {%- if blog.all_tags.size > 0 -%}
+      <div class="filters" role="group" aria-label="Filter articles by tag">
+        <a href="{{ blog.url }}" class="{% unless current_tags %}is-active{% endunless %}">ALL</a>
+        {%- for tag in blog.all_tags -%}
+          <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="{% if current_tags contains tag %}is-active{% endif %}">{{ tag }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- paginate blog.articles by 9 -%}
+      {%- if blog.articles.size > 0 -%}
+        <div class="blog-grid">
+          {%- for article in blog.articles -%}
+            <article class="blog-card">
+              <a href="{{ article.url }}" class="blog-card__media">
+                {%- if article.image -%}
+                  {%- assign blog_alt = article.image.alt | default: article.title -%}
+                  {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,600,900', sizes: '(max-width: 759px) 100vw, 33vw', alt: blog_alt }}
+                {%- endif -%}
+              </a>
+              <p class="eyebrow" style="margin-top:16px">{{ article.published_at | date: '%d %b %Y' }}</p>
+              <h2 class="blog-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+              {%- if article.excerpt_or_content != blank -%}
+                <p class="muted">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+              {%- endif -%}
+              <a class="link-arrow" href="{{ article.url }}">READ →</a>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        <div class="pagination">
+          {%- if paginate.previous -%}<a class="btn btn--ghost" href="{{ paginate.previous.url }}">PREVIOUS</a>{%- endif -%}
+          {%- if paginate.next -%}<a class="btn btn--ghost" href="{{ paginate.next.url }}">NEXT</a>{%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="notice">No articles yet. Studio notes will appear here.</div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Studio notes" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Print process, character sketches and the odd thought from the studio." }
+  ]
+}
+{% endschema %}

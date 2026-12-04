@@ -1,18 +1,30 @@
 <div class="wrap">
-  <p class="breadcrumb"><a href="{{ routes.root_url }}">HOME</a> / <a href="{{ collection.url | default: routes.all_products_collection_url }}">{{ collection.title | default: 'SHOP' }}</a></p>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">HOME</a> /
+    {%- if collection -%}
+      <a href="{{ collection.url }}">{{ collection.title }}</a> /
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">SHOP</a> /
+    {%- endif -%}
+    <span aria-current="page">{{ product.title }}</span>
+  </nav>
+
   <div class="product">
     <div>
       <div class="product__media">
         {%- if product.featured_image -%}
-          {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 899px) 100vw, 50vw', alt: product.featured_image.alt | default: product.title }}
+          {%- assign featured_alt = product.featured_image.alt | default: product.title -%}
+          {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 899px) 100vw, 50vw', alt: featured_alt }}
         {%- endif -%}
       </div>
       {%- if product.images.size > 1 -%}
         <div class="product__thumbs">
           {%- for image in product.images limit: 4 -%}
+            {%- assign thumb_alt = image.alt | default: product.title -%}
             <button type="button" data-thumb aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="View image {{ forloop.index }} of {{ product.images.size }}"
               data-src="{{ image | image_url: width: 1200 }}" data-srcset="{{ image | image_url: width: 1200 }} 1200w">
-              {{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: image.alt | default: product.title }}
+              {{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: thumb_alt }}
             </button>
           {%- endfor -%}
         </div>
@@ -26,7 +38,7 @@
       <p class="avail" style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:{% if product.available %}var(--olive-deep){% else %}var(--wine){% endif %}">
         {%- if product.available -%}AVAILABLE{%- else -%}SOLD OUT{%- endif -%}
       </p>
-      <div style="margin-top:20px">{{ product.description }}</div>
+      <div class="rte" style="margin-top:20px">{{ product.description }}</div>
 
       <ul class="spec">
         {%- for tag in product.tags -%}
@@ -37,32 +49,34 @@
       </ul>
 
       {%- form 'product', product, class: 'add-form' -%}
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-        {%- unless product.has_only_default_variant -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- else -%}
           <div class="variant-label">OPTIONS</div>
-          <select name="id" class="select" aria-label="Variant">
+          <select name="id" class="select" aria-label="Choose an option">
             {%- for variant in product.variants -%}
               <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
                 {{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} (sold out){% endunless %}
               </option>
             {%- endfor -%}
           </select>
-        {%- endunless -%}
-        <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>
+        {%- endif -%}
+        <button class="btn" type="submit" data-add-to-cart {% unless product.available %}disabled{% endunless %}>
           {%- if product.available -%}ADD TO BAG{%- else -%}SOLD OUT{%- endif -%}
         </button>
         {%- if product.available -%}{{ form | payment_button }}{%- endif -%}
       {%- endform -%}
 
-      <p class="muted" style="font-size:12px;margin-top:16px">Secure checkout by Shopify. Prices in INR.</p>
+      <p class="muted" style="font-size:12px;margin-top:16px">Secure checkout by Shopify. Prices in INR. Shipping &amp; taxes calculated at checkout.</p>
     </div>
   </div>
 
-  {%- if section.settings.show_related and collection.products.size > 1 -%}
-    <section class="pad" aria-labelledby="related">
-      <h2 class="display" id="related" style="font-size:28px">YOU MAY ALSO LIKE</h2>
+  {%- assign related_collection = collections[section.settings.related_collection] | default: collection -%}
+  {%- if section.settings.show_related and related_collection.products.size > 1 -%}
+    <section class="pad" aria-labelledby="related-{{ section.id }}">
+      <h2 class="display" id="related-{{ section.id }}" style="font-size:28px">YOU MAY ALSO LIKE</h2>
       <div class="product-grid">
-        {%- for p in collection.products limit: 4 -%}
+        {%- for p in related_collection.products limit: 4 -%}
           {%- unless p.id == product.id -%}{% render 'product-card', product: p %}{%- endunless -%}
         {%- endfor -%}
       </div>
@@ -74,7 +88,8 @@
 {
   "name": "Product page",
   "settings": [
-    { "type": "checkbox", "id": "show_related", "label": "Show related products", "default": true }
+    { "type": "checkbox", "id": "show_related", "label": "Show related products", "default": true },
+    { "type": "collection", "id": "related_collection", "label": "Related products collection", "info": "Optional. Defaults to the collection the shopper came from." }
   ]
 }
 {% endschema %}
