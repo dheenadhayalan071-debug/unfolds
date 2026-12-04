@@ -3,7 +3,7 @@ import ShopGrid from "@/components/ShopGrid";
 
 export const metadata: Metadata = {
   title: "Shop printed tote bags",
-  description: "Shop UNfolds printed tote bags — original graphic artwork, characters and typography printed on quality canvas. Prices in INR.",
+  description: "Shop UNFOLDS printed tote bags — original graphic artwork, characters and typography printed on quality canvas. Prices in INR.",
   alternates: { canonical: "/shop" },
 };
 

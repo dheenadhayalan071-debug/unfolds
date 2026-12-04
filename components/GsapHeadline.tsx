@@ -25,10 +25,10 @@ export default function GsapHeadline({ text, className = "" }: { text: string; c
     return () => { cancelled = true; ctx?.revert(); };
   }, []);
   return (
-    <span ref={ref} className={`block ${className}`}>
+    <span ref={ref} className={`block ${className}`} aria-label={text}>
       {text.split(" ").map((w, i) => (
         <span key={i} className="inline-block overflow-hidden align-bottom pb-1">
-          <span data-word className="inline-block">{w}&nbsp;</span>
+          <span data-word aria-hidden="true" className="inline-block">{w}&nbsp;</span>
         </span>
       ))}
     </span>

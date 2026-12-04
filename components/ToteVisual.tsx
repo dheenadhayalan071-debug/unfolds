@@ -120,7 +120,7 @@ export function Mascot({ mood = "happy", className = "" }: { mood?: "happy" | "t
   // Original mascot — "The Unexpected". Name is configurable in lib/brand.ts.
   const mouth = mood === "surprised" ? "M88 132 Q100 146 112 132" : mood === "thinking" ? "M90 136 Q100 132 110 136" : mood === "cool" ? "M88 132 L112 132" : "M88 130 Q100 140 112 130";
   return (
-    <svg viewBox="0 0 200 200" className={className} role="img" aria-label="UNfolds mascot">
+    <svg viewBox="0 0 200 200" className={className} role="img" aria-label="UNFOLDS mascot">
       <circle cx="100" cy="100" r="62" fill="#F3F0E9" stroke="#111111" strokeWidth="4" />
       <path d="M100 38 L100 20 M100 20 Q86 8 74 16 M100 20 Q114 8 126 16" stroke="#111111" strokeWidth="4" fill="none" strokeLinecap="round" />
       {mood === "cool" ? (

@@ -9,7 +9,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getProduct(params.slug);
-  if (!p) return { title: "Product not found | UNfolds" };
+  if (!p) return { title: "Product not found | UNFOLDS" };
   return {
     title: `${p.name} — ${p.printLabel}`,
     description: `${p.blurb} ${p.description}`,
@@ -25,7 +25,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     "@type": "Product",
     name: p.name,
     description: p.description,
-    brand: { "@type": "Brand", name: "UNfolds" },
+    brand: { "@type": "Brand", name: "UNFOLDS" },
     offers: {
       "@type": "Offer",
       priceCurrency: "INR",

@@ -30,7 +30,7 @@ const PAGES: Record<string, { title: string; body: string[] }> = {
   terms: {
     title: "TERMS",
     body: [
-      "By using this store you agree to these terms. All product artwork is original to UNfolds and may not be reproduced without permission.",
+      "By using this store you agree to these terms. All product artwork is original to UNFOLDS and may not be reproduced without permission.",
       "Prices are shown in INR and may change without notice. An order is confirmed only once payment is successfully processed.",
       "Product colours may vary slightly from screen to screen due to printing and display differences.",
     ],
@@ -54,7 +54,7 @@ export default function InfoPage({ params }: { params: { info: string } }) {
   return (
     <div className="pt-28 pb-24 bg-bone min-h-screen">
       <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <p className="eyebrow text-oliveInk">UNfolds</p>
+        <p className="eyebrow text-oliveInk">UNFOLDS</p>
         <h1 className="display-xl text-5xl md:text-6xl mt-3">{page.title}</h1>
         <div className="mt-8 space-y-5 text-smoke leading-relaxed">
           {page.body.map((b, i) => <p key={i}>{b}</p>)}

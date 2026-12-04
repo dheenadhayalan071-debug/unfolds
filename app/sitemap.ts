@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PRODUCTS, COLLECTIONS } from "@/lib/products";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://unfolds.in";
+import { SITE_URL as BASE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = ["", "/shop", "/collections", "/world", "/about", "/search", "/contact", "/shipping", "/returns", "/privacy", "/terms"];

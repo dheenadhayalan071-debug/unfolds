@@ -7,8 +7,8 @@ import { PRODUCTS } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 
 export const metadata = {
-  title: "Our World — Characters, Print Studio & Philosophy | UNfolds",
-  description: "Meet the original UNfolds character universe, see how artwork becomes a printed tote bag, and read the philosophy behind the label.",
+  title: "Our World — Characters, Print Studio & Philosophy | UNFOLDS",
+  description: "Meet the original UNFOLDS character universe, see how artwork becomes a printed tote bag, and read the philosophy behind the label.",
   alternates: { canonical: "/world" },
 };
 
@@ -53,8 +53,7 @@ export default function WorldPage() {
         <div className="mx-auto max-w-7xl px-5 md:px-8 grid lg:grid-cols-2 gap-14 items-center">
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden">
-              <Image src="/images/studio.jpg" alt="Screen printing original artwork onto canvas tote bags" fill className="object-cover" />
-              <span className="absolute bottom-3 left-3 bg-ink/80 text-bone text-[10px] tracking-widest2 px-2 py-1">STUDIO IMAGERY — ILLUSTRATIVE</span>
+              <Image src="/images/studio-02.jpg" alt="Original artwork and a freshly printed canvas tote in the UNFOLDS print studio" fill className="object-cover" />
             </div>
           </Reveal>
           <div>

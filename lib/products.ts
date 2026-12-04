@@ -41,7 +41,7 @@ export const PRODUCTS: Product[] = [
     printLabel: "Mascot portrait print",
     accent: "#703C43",
     blurb: "Our first character, mid-thought, refusing to behave.",
-    description: "A cream canvas tote carrying the original UNfolds mascot in a bold portrait print. Designed in-house, printed in small batches. Front print only — the back stays clean so the artwork does all the talking.",
+    description: "A cream canvas tote carrying the original UNFOLDS mascot in a bold portrait print. Designed in-house, printed in small batches. Front print only — the back stays clean so the artwork does all the talking.",
     dimensions: "38 × 40 cm (approx.)",
     material: "220 GSM canvas cotton",
     colors: ["Natural", "Black"],

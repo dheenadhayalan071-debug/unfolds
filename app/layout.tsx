@@ -6,11 +6,12 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import IntroLoader from "@/components/IntroLoader";
 import { BRAND } from "@/lib/brand";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://unfolds.in"),
+  metadataBase: new URL(SITE_URL),
   title: { default: `${BRAND.name} — Printed Tote Bags & Original Artwork`, template: `%s | ${BRAND.name}` },
-  keywords: ["printed tote bags", "graphic tote bag", "original illustration", "UNfolds", "India tote bags"],
+  keywords: ["printed tote bags", "graphic tote bag", "original illustration", "UNFOLDS", "India tote bags"],
   robots: { index: true, follow: true },
   description: "UNFOLDS makes printed tote bags with original graphic artwork — characters, typography and abstract prints on quality canvas. Made in small batches.",
   openGraph: {

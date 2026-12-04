@@ -12,7 +12,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const c = COLLECTIONS.find((x) => x.slug === params.slug);
   return {
     title: c ? `${c.name} — printed tote bags` : "Collection",
-    description: c ? `${c.note} Shop ${c.name} printed tote bags by UNfolds.` : undefined,
+    description: c ? `${c.note} Shop ${c.name} printed tote bags by UNFOLDS.` : undefined,
     alternates: { canonical: `/collections/${params.slug}` },
   };
 }

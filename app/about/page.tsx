@@ -7,7 +7,7 @@ import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "About — Your style. Your story.",
-  description: "UNfolds is a printed-tote label making original artwork carryable. Printed tote bags only — no embroidery, no apparel.",
+  description: "UNFOLDS is a printed-tote label making original artwork carryable. Printed tote bags only — no embroidery, no apparel.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
         <h1 className="display-xl text-5xl md:text-8xl mt-4">YOUR STYLE.<br />YOUR STORY.</h1>
         <div className="mt-12 grid gap-14 lg:grid-cols-2 items-start">
           <div className="space-y-6 text-lg leading-relaxed text-smoke">
-            <p>UNfolds is a printed-tote label built on one idea: the most ordinary object in your day — the bag you carry everything in — can say something extraordinary about you.</p>
+            <p>UNFOLDS is a printed-tote label built on one idea: the most ordinary object in your day — the bag you carry everything in — can say something extraordinary about you.</p>
             <p>We source quality canvas tote bags and print original graphic artwork on them. Characters, odd geometries, quiet jokes, loud type. Every design starts as a drawing in our studio and ends as ink on fabric.</p>
             <p>We currently sell <strong className="text-ink">printed tote bags only</strong>. No embroidery, no apparel — those are future possibilities, not current inventory. What we print today, we print properly.</p>
             <p className="font-serif italic text-2xl text-wine">Printed tote bags, drawn by hand and printed in small batches in India.</p>
@@ -28,7 +28,7 @@ export default function AboutPage() {
           <div>
             <Reveal>
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src="/images/studio.jpg" alt="UNfolds print studio" fill className="object-cover" />
+                <Image src="/images/studio-02.jpg" alt="UNFOLDS print studio" fill className="object-cover" />
               </div>
             </Reveal>
             <Reveal delay={0.1}>

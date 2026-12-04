@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-bone/15">
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-col md:flex-row justify-between gap-2 text-xs text-bone/50">
-          <p>© {new Date().getFullYear()} UNfolds. All artwork is original.</p>
+          <p>© {new Date().getFullYear()} UNFOLDS. All artwork is original.</p>
           <p>Demo storefront — product data is labelled demo until real inventory is connected.</p>
         </div>
       </div>

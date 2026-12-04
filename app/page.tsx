@@ -83,7 +83,7 @@ export default function Home() {
       {/* 2 — Brand statement */}
       <section className="bg-bone py-28 md:py-40" aria-label="Brand statement">
         <div className="mx-auto max-w-5xl px-5 md:px-8 text-center">
-          <Reveal><p className="eyebrow text-oliveInk">The UNfolds position</p></Reveal>
+          <Reveal><p className="eyebrow text-oliveInk">The UNFOLDS position</p></Reveal>
           <Reveal delay={0.1}>
             <h2 className="display-xl text-5xl md:text-8xl mt-6"><GsapHeadline text="NOT MADE TO" className="display-xl" /><br /><GsapHeadline text="BLEND IN." className="display-xl" /></h2>
           </Reveal>
@@ -92,7 +92,7 @@ export default function Home() {
               “We believe fashion is an extension of who you are. Your interests, your humour, your creativity and everything that makes you different.”
             </p>
           </Reveal>
-          <Reveal delay={0.3}><p className="mt-8 font-serif italic text-xl text-wine">— the UNfolds studio</p></Reveal>
+          <Reveal delay={0.3}><p className="mt-8 font-serif italic text-xl text-wine">— the UNFOLDS studio</p></Reveal>
         </div>
       </section>
 
@@ -120,7 +120,7 @@ export default function Home() {
           <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p, i) => <Reveal key={p.slug} delay={i * 0.08}><ProductCard product={p} /></Reveal>)}
           </div>
-          <p className="mt-10 text-xs text-smoke/60">* Demo product data — clearly labelled until real inventory is connected.</p>
+          <p className="mt-10 text-xs text-smoke/60">Sample catalogue — connect live inventory in Shopify (or <code className="text-ink">lib/products.ts</code>) before publishing.</p>
         </div>
       </section>
 
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
           <Reveal delay={0.15}>
             <div className="relative mb-4 aspect-[16/10] overflow-hidden">
-              <Image src="/images/character-art.jpg" alt="Original character artwork printed by UNfolds" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <Image src="/images/character-art.jpg" alt="Original character artwork printed by UNFOLDS" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               <span className="absolute bottom-3 left-3 bg-ink/80 text-bone text-[10px] tracking-widest2 px-2 py-1">ORIGINAL CHARACTER ARTWORK</span>
             </div>
             <div className="grid grid-cols-3 gap-4">
@@ -207,8 +207,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 md:px-8 grid md:grid-cols-2 gap-14 items-center">
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden">
-              <Image src="/images/studio.jpg" alt="Print studio — screen printing artwork onto canvas tote bags" fill className="object-cover" />
-              <span className="absolute bottom-3 left-3 bg-ink text-bone text-[10px] tracking-widest2 px-2 py-1">ILLUSTRATIVE STUDIO PHOTO</span>
+              <Image src="/images/studio-02.jpg" alt="Original artwork and a freshly printed canvas tote in the UNFOLDS print studio" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             </div>
           </Reveal>
           <div>
@@ -224,7 +223,7 @@ export default function Home() {
                 ))}
               </ol>
             </Reveal>
-            <Reveal delay={0.3}><p className="mt-6 text-xs text-smoke/60">Printed, never embroidered. Every UNfolds tote is a print — that is the whole point.</p></Reveal>
+            <Reveal delay={0.3}><p className="mt-6 text-xs text-smoke/60">Printed, never embroidered. Every UNFOLDS tote is a print — that is the whole point.</p></Reveal>
           </div>
         </div>
       </section>
@@ -238,8 +237,7 @@ export default function Home() {
               <Reveal key={p.slug} delay={i * 0.1}>
                 <Link href={`/product/${p.slug}`} className="group block">
                   <div className="relative aspect-[4/3] overflow-hidden bg-smoke">
-                    <Image src={i === 0 ? "/images/campaign.jpg" : "/images/tote-flatlay.jpg"} alt={`${p.name} campaign photography`} fill className="object-cover opacity-85 transition duration-700 group-hover:scale-105" />
-                    <span className="absolute bottom-4 left-4 bg-bone text-ink text-[10px] tracking-widest2 px-2 py-1">CAMPAIGN PHOTO — REPLACE WITH PRODUCT SHOOT</span>
+                    <Image src={i === 0 ? "/images/hero-02.jpg" : "/images/campaign-02.jpg"} alt={`${p.name} campaign photography`} fill className="object-cover opacity-85 transition duration-700 group-hover:scale-105" />
                   </div>
                   <h3 className="display-xl text-3xl mt-5 group-hover:text-sand transition">{p.name}</h3>
                   <p className="mt-2 text-bone/70">{p.blurb}</p>
@@ -257,7 +255,7 @@ export default function Home() {
           <Reveal delay={0.1}><h2 className="display-xl text-5xl md:text-7xl mt-4">YOUR STYLE.<br />YOUR STORY.</h2></Reveal>
           <Reveal delay={0.2}>
             <p className="mt-8 text-lg leading-relaxed text-smoke">
-              UNfolds started with a simple frustration: tote bags that looked like everyone else&apos;s. We source quality canvas totes and print original artwork on them — characters, odd geometries, quiet jokes — so the everyday object becomes a small statement about who you are. No embroidery, no logos shouting, no blending in.
+              UNFOLDS started with a simple frustration: tote bags that looked like everyone else&apos;s. We source quality canvas totes and print original artwork on them — characters, odd geometries, quiet jokes — so the everyday object becomes a small statement about who you are. No embroidery, no logos shouting, no blending in.
             </p>
           </Reveal>
           <Reveal delay={0.3}><Link href="/about" className="inline-block mt-8 bg-ink text-bone px-7 py-4 text-xs tracking-widest2 font-bold hover:bg-wine transition">READ OUR WORLD</Link></Reveal>

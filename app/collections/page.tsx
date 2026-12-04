@@ -5,7 +5,7 @@ import { COLLECTIONS, PRODUCTS } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Collections — Character Club, Offbeat, Little Things, After Hours, Culture Studies",
-  description: "Five original UNfolds collection worlds for printed tote bags. Explore what is stocked and what is still in the studio.",
+  description: "Five original UNFOLDS collection worlds for printed tote bags. Explore what is stocked and what is still in the studio.",
   alternates: { canonical: "/collections" },
 };
 
