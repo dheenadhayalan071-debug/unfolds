@@ -1,6 +1,6 @@
 # UNFOLDS — printed tote bags, original artwork
 
-**Live:** https://unfolds.vercel.app · **Shopify theme:** `shopify-theme/` · **Audit:** `AUDIT.md`
+**Live:** https://unfolds.vercel.app · **Shopify theme:** repo root (`THEME.md`) · **Audit:** `AUDIT.md`
 
 Cinematic fashion ecommerce for **printed tote bags only**. Original artwork, original mascot, no embroidery, no apparel, no tagline anywhere.
 
@@ -26,7 +26,7 @@ Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · GSAP-r
 - **Collections** — 5 concepts; empty ones honestly say “still in the studio”.
 - **Character system** — original mascot “The Unexpected” (name configurable in `lib/brand.ts`), SVG expressions + tote prints.
 - **Product visuals** — original SVG tote renderer (`components/ToteVisual.tsx`). Swap in real photos under `public/images/` when shoots exist.
-- **Shopify** — headless-ready (`lib/shopify.ts`) + a complete native Liquid theme in `shopify-theme/`, validated with Shopify's own theme-check engine (`npm run theme:check` → 0 offenses).
+- **Shopify** — headless-ready (`lib/shopify.ts`) + a complete native Liquid theme at the **repository root** (Shopify's GitHub integration requires it there), validated with Shopify's own theme-check engine (`npm run theme:check` → 0 offenses).
 
 ## Demo data honesty
 All 8 products are **sample data** from `lib/products.ts`, disclosed once in the catalogue note (“Sample catalogue — connect live inventory in Shopify…”) rather than stamped across every card. No fake testimonials, ratings, stock counts or payment confirmations. Checkout shows an explicit “payment not connected” state until Shopify credentials are set.
@@ -54,8 +54,13 @@ Set the Storefront keys above, then map Storefront API products into the `Produc
 - **Product photography:** products render as original SVG totes (`components/ToteVisual.tsx`) so every card is unique and on-brand; replace with real shots under `/public/images/products/` when the shoot is ready.
 
 ## Shopify theme (native)
-`shopify-theme/` is a complete Online Store 2.0 theme — every required template, all seven
-classic customer-account templates, a password page, gift card, blog + article, cart, search,
+The Shopify theme lives at the **repository root** — `layout/`, `templates/`, `sections/`,
+`snippets/`, `assets/`, `config/`, `locales/` — because Shopify's GitHub integration only
+connects a branch whose theme sits at the top level. The Next.js storefront in `app/`,
+`components/` and `lib/` shares the same checkout and is ignored by Shopify's sync.
+
+It is a complete Online Store 2.0 theme — every required template, all seven classic
+customer-account templates, a password page, gift card, blog + article, cart, search,
 collection and 404, with self-hosted fonts and no third-party requests.
 
 ```bash
@@ -64,7 +69,7 @@ npm run theme:zip     # builds unfolds-theme.zip for Admin → Themes → Upload
 ```
 
 Setup steps (products, spec tags, collections, pages, blog, accounts, payments) are in
-`shopify-theme/README.md`.
+`THEME.md`.
 
 ## Quality notes
 - `AUDIT.md` — self-assessment, bugs found and fixed, and the deliberately honest gaps.

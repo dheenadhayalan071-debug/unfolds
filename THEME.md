@@ -1,6 +1,12 @@
 # UNFOLDS — Shopify Liquid theme
 
-A native Shopify Online Store 2.0 theme that mirrors the Next.js storefront design system:
+A native Shopify Online Store 2.0 theme that mirrors the Next.js storefront design system.
+It lives at the **repository root** (`layout/`, `templates/`, `sections/`, `snippets/`,
+`assets/`, `config/`, `locales/`) because Shopify's GitHub integration only connects a
+branch whose theme files are at the top level. The Next.js app (`app/`, `components/`,
+`lib/`, `public/`) sits alongside it and is ignored by Shopify's sync.
+
+Palette:
 ink `#111111`, bone `#F3F0E9`, smoke `#292929`, olive `#777B62`, sand `#B7A895`,
 wine `#703C43`, brand orange `#D96929`; Space Grotesk / Inter / Cormorant Garamond.
 
@@ -12,18 +18,24 @@ theme-check: 0 offense(s) · structural: 0 error(s) · 64 files
 ✓ theme is structurally complete and passes every Shopify theme-check rule.
 ```
 
+## Connect this repo in Shopify (GitHub integration)
+Shopify Admin → Online Store → Themes → **Add theme → Connect from GitHub** → pick this
+repository and the branch. The branch must contain `layout/theme.liquid`,
+`config/settings_schema.json` and `templates/index.json` **at the repository root** — that is
+how it is laid out here, so the branch validates as a theme and the "Connect" button is enabled.
+
 ## Upload to Shopify
 ```bash
-npm run theme:zip     # writes unfolds-theme.zip from shopify-theme/
+npm run theme:zip     # writes unfolds-theme.zip from the theme folders at the repo root
 ```
 Shopify Admin → Online Store → Themes → **Add theme → Upload theme file** → pick the zip.
 
 Or with the Shopify CLI, from the repository root:
 
 ```bash
-shopify theme push --path shopify-theme          # upload as a new theme
-shopify theme dev  --path shopify-theme          # live preview
-shopify theme check --path shopify-theme         # same rules as npm run theme:check
+shopify theme push  --path .                     # upload as a new theme
+shopify theme dev   --path .                     # live preview
+shopify theme check --path .                     # same rules as npm run theme:check
 ```
 
 ## Store setup after upload
