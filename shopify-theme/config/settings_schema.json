@@ -1,15 +1,36 @@
 [
   {
+    "name": "theme_info",
+    "theme_name": "UNFOLDS",
+    "theme_version": "1.0.0",
+    "theme_author": "UNFOLDS",
+    "theme_documentation_url": "https://github.com/dheenadhayalan071-debug/unfolds",
+    "theme_support_url": "https://github.com/dheenadhayalan071-debug/unfolds/issues"
+  },
+  {
     "name": "Brand",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo (optional — overrides the bundled UNFOLDS lockup)" },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo (optional — overrides the bundled UNFOLDS lockup)"
+      },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      {
+        "type": "text",
+        "id": "instagram",
+        "label": "Instagram handle",
+        "default": "@unfolds"
+      }
     ]
   },
   {
     "name": "Colours",
     "settings": [
-      { "type": "header", "content": "UNfolds palette is fixed in assets/unfolds.css: ink #111111, bone #F3F0E9, olive #777B62, sand #B7A895, wine #703C43." }
+      {
+        "type": "paragraph",
+        "content": "The UNFOLDS palette is fixed in assets/unfolds.css: ink #111111, bone #F3F0E9, olive #777B62, sand #B7A895, wine #703C43, orange #D96929. Changing it in the editor would break the contrast ratios the theme was built around."
+      }
     ]
   }
 ]

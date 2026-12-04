@@ -1,0 +1,22 @@
+{% layout 'theme' %}
+<div class="wrap pad" style="max-width:560px">
+  <p class="eyebrow">Account</p>
+  <h1 class="display" style="font-size:clamp(32px,6vw,56px);margin:12px 0 22px">SET YOUR PASSWORD.</h1>
+  <p class="muted">Choose a password to activate your account.</p>
+
+  {%- form 'activate_customer_password', class: 'customer-form' -%}
+    {%- if form.errors -%}
+      <div class="notice" role="alert">{{ form.errors | default_errors }}</div>
+    {%- endif -%}
+    <div class="form-row">
+      <label for="activate-password">Password</label>
+      <input type="password" name="customer[password]" id="activate-password" autocomplete="new-password" required>
+    </div>
+    <div class="form-row">
+      <label for="activate-confirm">Confirm password</label>
+      <input type="password" name="customer[password_confirmation]" id="activate-confirm" autocomplete="new-password" required>
+    </div>
+    <button class="btn" type="submit">ACTIVATE ACCOUNT</button>
+    <button class="btn btn--ghost" type="submit" name="decline" style="margin-left:10px">DECLINE</button>
+  {%- endform -%}
+</div>

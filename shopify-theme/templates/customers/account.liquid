@@ -1,0 +1,45 @@
+{% layout 'theme' %}
+<div class="wrap pad">
+  <p class="eyebrow">Account</p>
+  <h1 class="display" style="font-size:clamp(34px,6vw,64px);margin:12px 0 8px">HELLO{% if customer.first_name != blank %}, {{ customer.first_name | upcase }}{% endif %}.</h1>
+  <p class="muted">
+    <a href="{{ routes.account_addresses_url }}">Addresses</a> ·
+    <a href="{{ routes.account_logout_url }}">Sign out</a>
+  </p>
+
+  <h2 class="display" style="font-size:26px;margin-top:44px">ORDER HISTORY</h2>
+  {%- paginate customer.orders by 20 -%}
+    {%- if customer.orders.size > 0 -%}
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Date</th>
+            <th scope="col">Payment</th>
+            <th scope="col">Fulfilment</th>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for order in customer.orders -%}
+            <tr>
+              <th scope="row"><a href="{{ order.customer_url }}">{{ order.name }}</a></th>
+              <td>{{ order.created_at | date: '%d %b %Y' }}</td>
+              <td>{{ order.financial_status_label }}</td>
+              <td>{{ order.fulfillment_status_label }}</td>
+              <td>{{ order.total_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+    {%- else -%}
+      <p class="muted">No orders yet. <a href="{{ routes.all_products_collection_url }}" style="text-decoration:underline">Explore the drop</a>.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+
+  {%- if customer.default_address -%}
+    <h2 class="display" style="font-size:26px;margin-top:44px">DEFAULT ADDRESS</h2>
+    <p class="muted" style="font-style:normal">{{ customer.default_address | format_address }}</p>
+  {%- endif -%}
+</div>

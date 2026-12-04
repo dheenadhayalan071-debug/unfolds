@@ -1,24 +1,30 @@
-/* UNfolds theme behaviour: cart drawer, ajax add-to-cart, quantity, reveals. */
+/* UNFOLDS theme behaviour: cart drawer, ajax add-to-cart, quantity, reveals. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (cents) => "₹" + (cents / 100).toLocaleString("en-IN", { maximumFractionDigits: 0 });
 
   /* mobile menu */
   const menu = $("[data-mobile-menu]");
-  $$("[data-menu-toggle]").forEach((b) =>
-    b.addEventListener("click", () => {
-      menu.classList.toggle("is-open");
-      document.body.style.overflow = menu.classList.contains("is-open") ? "hidden" : "";
-    })
-  );
   if (menu) {
-    $$("[data-menu-close]").forEach((b) => b.addEventListener("click", () => {
+    $$("[data-menu-toggle]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const open = menu.classList.toggle("is-open");
+        b.setAttribute("aria-expanded", String(open));
+        menu.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+      })
+    );
+    const closeMenu = () => {
       menu.classList.remove("is-open");
+      menu.setAttribute("aria-hidden", "true");
+      $$("[data-menu-toggle]").forEach((b) => b.setAttribute("aria-expanded", "false"));
       document.body.style.overflow = "";
-    }));
+    };
+    $$("[data-menu-close]").forEach((b) => b.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { menu.classList.remove("is-open"); document.body.style.overflow = ""; }
+      if (e.key === "Escape") closeMenu();
     });
   }
 
@@ -61,8 +67,8 @@
           <div class="cart-line" style="margin-bottom:18px">
             <img src="${it.image ? it.image.replace(/(\.[a-z]+)(\?|$)/i, "_160x$1$2") : ""}" alt="" loading="lazy">
             <div style="flex:1">
-              <strong style="font-family:var(--display);text-transform:uppercase;font-size:13px">${it.product_title}</strong>
-              ${it.variant_title ? `<div class="muted" style="font-size:12px">${it.variant_title}</div>` : ""}
+              <strong style="font-family:var(--display);text-transform:uppercase;font-size:13px">${esc(it.product_title)}</strong>
+              ${it.variant_title ? `<div class="muted" style="font-size:12px">${esc(it.variant_title)}</div>` : ""}
               <div class="qty" style="margin-top:8px">
                 <button data-line="${i + 1}" data-qty="${it.quantity - 1}" aria-label="Decrease quantity">&minus;</button>
                 <input value="${it.quantity}" readonly aria-label="Quantity">
@@ -93,8 +99,10 @@
   /* ajax add to cart */
   $$("form.add-form").forEach((form) =>
     form.addEventListener("submit", async (e) => {
+      // Shopify's dynamic checkout button submits this same form — let it through.
+      if (e.submitter && !e.submitter.hasAttribute("data-add-to-cart")) return;
       e.preventDefault();
-      const btn = form.querySelector("[type=submit]");
+      const btn = form.querySelector("[data-add-to-cart]");
       const label = btn ? btn.textContent : "";
       if (btn) { btn.disabled = true; btn.textContent = "ADDING…"; }
       try {

@@ -1,0 +1,62 @@
+{% layout 'theme' %}
+<div class="wrap pad" style="max-width:760px">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.account_url }}">ACCOUNT</a> / <span aria-current="page">ADDRESSES</span>
+  </nav>
+  <p class="eyebrow" style="margin-top:22px">Account</p>
+  <h1 class="display" style="font-size:clamp(30px,5vw,56px);margin:12px 0 26px">YOUR ADDRESSES.</h1>
+
+  {%- paginate customer.addresses by 5 -%}
+    <div style="display:grid;gap:18px">
+      {%- for address in customer.addresses -%}
+        <div class="notice" style="border-color:rgba(17,17,17,.18);background:none">
+          {%- if address == customer.default_address -%}<p class="eyebrow">Default</p>{%- endif -%}
+          <p class="muted" style="margin:6px 0 14px">{{ address | format_address }}</p>
+          <button class="btn btn--ghost" type="button" data-address-toggle="{{ address.id }}">EDIT</button>
+          {%- form 'customer_address', address -%}
+            <div style="display:none" data-address-form="{{ address.id }}">
+              <div class="form-row"><label for="address-{{ address.id }}-name">Full name</label><input type="text" name="address[first_name]" id="address-{{ address.id }}-name" value="{{ address.first_name }}" autocomplete="given-name"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-last">Last name</label><input type="text" name="address[last_name]" id="address-{{ address.id }}-last" value="{{ address.last_name }}" autocomplete="family-name"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-company">Company</label><input type="text" name="address[company]" id="address-{{ address.id }}-company" value="{{ address.company }}" autocomplete="organization"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-line1">Address</label><input type="text" name="address[address1]" id="address-{{ address.id }}-line1" value="{{ address.address1 }}" autocomplete="address-line1"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-line2">Apartment, suite, etc.</label><input type="text" name="address[address2]" id="address-{{ address.id }}-line2" value="{{ address.address2 }}" autocomplete="address-line2"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-city">City</label><input type="text" name="address[city]" id="address-{{ address.id }}-city" value="{{ address.city }}" autocomplete="address-level2"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-zip">PIN code</label><input type="text" name="address[zip]" id="address-{{ address.id }}-zip" value="{{ address.zip }}" autocomplete="postal-code"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-country">Country</label><input type="text" name="address[country]" id="address-{{ address.id }}-country" value="{{ address.country }}" autocomplete="country-name"></div>
+              <div class="form-row"><label for="address-{{ address.id }}-phone">Phone</label><input type="tel" name="address[phone]" id="address-{{ address.id }}-phone" value="{{ address.phone }}" autocomplete="tel"></div>
+              <div class="form-row">
+                <label for="address-{{ address.id }}-default"><input type="checkbox" name="address[default]" id="address-{{ address.id }}-default" value="1" {% if address == customer.default_address %}checked{% endif %}> Set as default address</label>
+              </div>
+              <button class="btn" type="submit">SAVE ADDRESS</button>
+            </div>
+          {%- endform -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+  {%- endpaginate -%}
+
+  <h2 class="display" style="font-size:26px;margin-top:48px">ADD AN ADDRESS</h2>
+  {%- form 'customer_address', customer.new_address, class: 'customer-form' -%}
+    <div class="form-row"><label for="new-first">First name</label><input type="text" name="address[first_name]" id="new-first" autocomplete="given-name"></div>
+    <div class="form-row"><label for="new-last">Last name</label><input type="text" name="address[last_name]" id="new-last" autocomplete="family-name"></div>
+    <div class="form-row"><label for="new-line1">Address</label><input type="text" name="address[address1]" id="new-line1" autocomplete="address-line1"></div>
+    <div class="form-row"><label for="new-line2">Apartment, suite, etc.</label><input type="text" name="address[address2]" id="new-line2" autocomplete="address-line2"></div>
+    <div class="form-row"><label for="new-city">City</label><input type="text" name="address[city]" id="new-city" autocomplete="address-level2"></div>
+    <div class="form-row"><label for="new-zip">PIN code</label><input type="text" name="address[zip]" id="new-zip" autocomplete="postal-code"></div>
+    <div class="form-row"><label for="new-country">Country</label><input type="text" name="address[country]" id="new-country" autocomplete="country-name"></div>
+    <div class="form-row"><label for="new-phone">Phone</label><input type="tel" name="address[phone]" id="new-phone" autocomplete="tel"></div>
+    <button class="btn" type="submit">ADD ADDRESS</button>
+  {%- endform -%}
+
+  <p style="margin-top:36px"><a class="btn btn--ghost" href="{{ routes.account_url }}">← BACK TO ACCOUNT</a></p>
+</div>
+
+<script>
+  document.querySelectorAll('[data-address-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.querySelector('[data-address-form="' + btn.getAttribute('data-address-toggle') + '"]');
+      if (panel) panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+</script>

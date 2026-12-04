@@ -19,6 +19,9 @@
           <li><a href="/pages/our-world">Our world</a></li>
           <li><a href="/pages/about">About</a></li>
           <li><a href="/pages/contact">Contact</a></li>
+          {%- if settings.instagram != blank -%}
+            <li><a href="https://instagram.com/{{ settings.instagram | remove: '@' }}" rel="noopener" target="_blank">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          {%- endif -%}
         </ul>
       </div>
       <div>
@@ -38,4 +41,4 @@
   </div>
 </footer>
 
-{% schema %}{ "name": "UNfolds Footer", "settings": [] }{% endschema %}
+{% schema %}{ "name": "UNFOLDS Footer", "settings": [] }{% endschema %}

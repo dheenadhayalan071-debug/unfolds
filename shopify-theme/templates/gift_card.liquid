@@ -1,0 +1,57 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ shop.name }} — Gift card</title>
+  {{ 'unfolds.css' | asset_url | stylesheet_tag }}
+  <style>
+    body { background: var(--smoke); color: var(--bone); min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; }
+    .giftcard { width: min(520px, 100%); background: var(--ink); border: 1px solid rgba(243,240,233,.18); padding: 40px 32px; }
+    .giftcard__logo { height: 30px; width: auto; margin-bottom: 28px; }
+    .giftcard h1 { font-size: clamp(26px, 5vw, 38px); margin: 0 0 10px; }
+    .giftcard__amount { font-family: var(--display); font-weight: 700; font-size: 42px; margin: 18px 0 4px; }
+    .giftcard__meta { font-size: 13px; color: rgba(243,240,233,.7); margin: 0 0 26px; }
+    .giftcard__code { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .18em; border: 1px dashed rgba(243,240,233,.4); padding: 16px; text-align: center; margin: 0 0 22px; word-break: break-all; }
+    .giftcard__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .giftcard__note { font-size: 12px; color: rgba(243,240,233,.6); margin-top: 22px; }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .giftcard { background: #fff; border: 0; }
+      .giftcard__actions, .giftcard__note { display: none; }
+      .giftcard h1, .giftcard__amount, .giftcard__code { color: #111; }
+      .giftcard__code { border-color: #111; }
+    }
+  </style>
+</head>
+<body class="template-gift-card">
+  <main class="giftcard" role="main">
+    <img class="giftcard__logo" src="{{ 'brand-lockup.png' | asset_url }}" alt="{{ shop.name }}" width="420" height="102" loading="eager">
+
+    <p class="eyebrow" style="color:var(--sand)">Gift card</p>
+    <h1 class="display">A GIFT FROM {{ shop.name | upcase }}.</h1>
+
+    <p class="giftcard__amount">{{ gift_card.balance | money_with_currency }} <span style="font-size:16px;font-weight:400">left</span></p>
+    <p class="giftcard__meta">Worth {{ gift_card.initial_value | money_with_currency }} when issued.</p>
+
+    {%- if gift_card.expired -%}
+      <p class="notice" style="border-color:var(--sand);background:transparent;color:var(--bone)" role="status">This gift card expired on {{ gift_card.expires_on }}.</p>
+    {%- elsif gift_card.expires_on -%}
+      <p class="giftcard__meta">Valid until {{ gift_card.expires_on }}.</p>
+    {%- endif -%}
+
+    <p class="giftcard__code" id="gift-card-code">{{ gift_card.code | format_code }}</p>
+    <p class="giftcard__meta" style="text-align:center">Enter this code at checkout.</p>
+
+
+    <div class="giftcard__actions">
+      <a class="btn btn--light" href="{{ gift_card.url }}">USE AT CHECKOUT</a>
+      <button class="btn" type="button" onclick="window.print()">PRINT</button>
+    </div>
+
+    <p class="giftcard__note">Redeemable at {{ shop.url }}. Not redeemable for cash. Questions? <a href="mailto:{{ shop.email }}" style="text-decoration:underline">{{ shop.email }}</a></p>
+  </main>
+</body>
+</html>

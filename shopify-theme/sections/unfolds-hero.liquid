@@ -3,7 +3,8 @@
     {%- if section.settings.video -%}
       {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
     {%- elsif section.settings.image -%}
-      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', alt: section.settings.image.alt | default: shop.name }}
+      {%- assign hero_alt = section.settings.image.alt | default: shop.name -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', alt: hero_alt }}
     {%- endif -%}
   </div>
   <div class="hero__content">
@@ -20,7 +21,7 @@
 
 {% schema %}
 {
-  "name": "UNfolds Hero",
+  "name": "UNFOLDS Hero",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Poster image" },
     { "type": "video", "id": "video", "label": "Background video (optional)", "info": "Muted loop, compressed under 6MB." },
@@ -33,6 +34,6 @@
     { "type": "text", "id": "button_label_2", "label": "Secondary button", "default": "ENTER OUR WORLD" },
     { "type": "url", "id": "button_link_2", "label": "Secondary link" }
   ],
-  "presets": [{ "name": "UNfolds Hero" }]
+  "presets": [{ "name": "UNFOLDS Hero" }]
 }
 {% endschema %}

@@ -1,0 +1,66 @@
+{% layout 'theme' %}
+<div class="wrap pad" style="max-width:560px">
+  <p class="eyebrow">Account</p>
+  <h1 class="display" style="font-size:clamp(34px,6vw,64px);margin:12px 0 26px">SIGN IN.</h1>
+
+  <div id="customer-login">
+    {%- form 'customer_login', class: 'customer-form' -%}
+      {%- if form.errors -%}
+        <div class="notice" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <div class="form-row">
+        <label for="customer-email">Email</label>
+        <input type="email" name="customer[email]" id="customer-email" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+      </div>
+      {%- if form.password_needed -%}
+        <div class="form-row">
+          <label for="customer-password">Password</label>
+          <input type="password" name="customer[password]" id="customer-password" autocomplete="current-password" required>
+        </div>
+      {%- endif -%}
+      <button class="btn" type="submit">SIGN IN</button>
+      {%- if form.password_needed -%}
+        <p class="muted" style="margin-top:18px">
+          <a href="#recover">Forgot your password?</a>
+        </p>
+      {%- endif -%}
+    {%- endform -%}
+
+    <p class="muted" style="margin-top:28px">
+      New here? <a href="{{ routes.account_register_url }}" style="text-decoration:underline">Create an account</a>
+    </p>
+  </div>
+
+  <div id="recover" style="display:none;margin-top:44px">
+    <h2 class="display" style="font-size:26px">RESET YOUR PASSWORD</h2>
+    <p class="muted">We’ll email you a link to set a new one.</p>
+    {%- form 'recover_customer_password', class: 'customer-form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="notice" role="status">Check your inbox — the reset link is on its way.</div>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="notice" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <div class="form-row">
+        <label for="recover-email">Email</label>
+        <input type="email" name="email" id="recover-email" autocomplete="email" required>
+      </div>
+      <button class="btn" type="submit">SEND RESET LINK</button>
+      <p class="muted" style="margin-top:18px"><a href="#customer-login" data-hide-recover>Back to sign in</a></p>
+    {%- endform -%}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[href="#recover"], [data-hide-recover]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var login = document.getElementById('customer-login');
+      var recover = document.getElementById('recover');
+      var showRecover = el.getAttribute('href') === '#recover';
+      recover.style.display = showRecover ? 'block' : 'none';
+      login.style.display = showRecover ? 'none' : 'block';
+      if (showRecover) recover.querySelector('input')?.focus();
+    });
+  });
+</script>

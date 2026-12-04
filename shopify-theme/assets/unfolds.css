@@ -1,4 +1,15 @@
-/* UNfolds — Shopify theme styles. Same palette & type scale as the Next.js build. */
+/* Self-hosted brand type — same files the Next.js build uses. No third-party requests. */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(space-grotesk-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(space-grotesk-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(space-grotesk-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(cormorant-garamond-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(cormorant-garamond-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* UNFOLDS — Shopify theme styles. Same palette & type scale as the Next.js build. */
 :root{
   --ink:#111111;--bone:#F3F0E9;--smoke:#292929;--olive:#777B62;--olive-deep:#5B5F49;--sand:#B7A895;--wine:#703C43;
   --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Inter",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif;
@@ -176,3 +187,51 @@ section{position:relative}
   .marquee__track{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* editorial content: pages, articles, comments */
+.rte{font-size:16px;line-height:1.75;max-width:70ch}
+.rte h2,.rte h3{font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:1.6em 0 .5em}
+.rte h2{font-size:clamp(22px,3vw,32px)}
+.rte h3{font-size:20px}
+.rte p{margin:0 0 1.1em}
+.rte a{text-decoration:underline;text-underline-offset:3px}
+.rte ul,.rte ol{padding-left:1.2em;margin:0 0 1.1em}
+.rte img{margin:1.4em 0}
+.rte blockquote{margin:1.6em 0;padding-left:20px;border-left:2px solid var(--wine);font-family:var(--serif);font-style:italic;font-size:21px}
+
+/* blog */
+.blog-grid{display:grid;gap:44px;margin-top:40px;grid-template-columns:1fr}
+@media(min-width:760px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.blog-grid{grid-template-columns:repeat(3,1fr)}}
+.blog-card__media{display:block;aspect-ratio:4/3;overflow:hidden;background:rgba(17,17,17,.06)}
+.blog-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.blog-card:hover .blog-card__media img{transform:scale(1.04)}
+.blog-card__title{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:20px;line-height:1.2;margin:8px 0 10px}
+.blog-card__title a:hover{color:var(--wine)}
+.pagination{display:flex;gap:14px;justify-content:center;margin-top:48px}
+.article__image{aspect-ratio:16/10;overflow:hidden;margin:0 0 36px;background:rgba(17,17,17,.06)}
+.article__image img{width:100%;height:100%;object-fit:cover}
+.article__tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:32px 0 0}
+.article__tags a{border:1px solid rgba(17,17,17,.35);padding:7px 12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.article__tags a:hover{background:var(--ink);color:var(--bone)}
+.comments{list-style:none;padding:0;margin:24px 0 40px}
+.comments li{border-bottom:1px solid rgba(17,17,17,.12);padding:18px 0}
+.cart-total{display:flex;justify-content:space-between;font-family:var(--display);font-weight:700;padding:14px 0;border-bottom:1px solid rgba(17,17,17,.12);text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+
+/* forms: account, password, comments */
+.form-row{margin:0 0 18px}
+.form-row label{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.form-row label input[type=checkbox]{margin-right:8px}
+.form-row textarea{font-family:var(--body)}
+.customer-form{margin-top:26px}
+.comment-form{max-width:560px}
+.password-page{background:var(--ink);color:var(--bone)}
+.password{min-height:100svh;display:grid;place-items:center;padding:80px 0}
+.password__card{max-width:520px;margin:0 auto;text-align:center}
+.password__logo{height:38px;width:auto;margin:0 auto 32px}
+.password h1{font-size:clamp(30px,6vw,54px);margin:0 0 14px}
+.password .muted{color:rgba(243,240,233,.72)}
+.password__message{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--sand);margin:18px 0 0}
+.password__form{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.password__form input{flex:1;min-width:200px;border-color:rgba(243,240,233,.45);color:var(--bone)}
+.password__error{width:100%;color:var(--sand);font-size:13px;margin:6px 0 0}
