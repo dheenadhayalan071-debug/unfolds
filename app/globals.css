@@ -91,3 +91,11 @@ html.lenis { height: auto; }
   .marquee, .spin-slow { animation: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* touch + small screens ------------------------------------------------ */
+html { -webkit-text-size-adjust: 100%; }
+@media (max-width: 640px) {
+  .display-xl { letter-spacing: -0.03em; }
+  input, select, textarea { font-size: 16px; } /* stops iOS zoom-on-focus */
+  a, button { -webkit-tap-highlight-color: transparent; }
+}

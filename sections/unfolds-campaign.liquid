@@ -1,4 +1,4 @@
-<section style="position:relative;min-height:70vh;display:grid;place-items:center;background:var(--ink);color:var(--bone);overflow:hidden;text-align:center" aria-labelledby="camp-{{ section.id }}">
+<section style="position:relative;min-height:70svh;display:grid;place-items:center;background:var(--ink);color:var(--bone);overflow:hidden;text-align:center" aria-labelledby="camp-{{ section.id }}">
   {%- if section.settings.video -%}
     <div style="position:absolute;inset:0">
       {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
