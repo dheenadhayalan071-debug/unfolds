@@ -1,0 +1,9 @@
+{
+  "general": {
+    "meta": { "tags": "" },
+    "search": { "search": "Search" },
+    "404": { "title": "Page not found" }
+  },
+  "products": { "product": { "add_to_cart": "ADD TO BAG", "sold_out": "SOLD OUT" } },
+  "cart": { "general": { "title": "Your bag", "subtotal": "Subtotal", "checkout": "PROCEED TO CHECKOUT" } }
+}

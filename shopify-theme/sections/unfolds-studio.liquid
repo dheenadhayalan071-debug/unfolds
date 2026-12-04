@@ -1,0 +1,40 @@
+<section class="pad" aria-labelledby="studio-{{ section.id }}">
+  <div class="wrap" style="display:grid;gap:44px;align-items:center">
+    <div>
+      {%- if section.settings.image -%}
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden">
+          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 900px) 100vw, 50vw', alt: 'Print studio' }}
+        </div>
+      {%- endif -%}
+    </div>
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display" id="studio-{{ section.id }}" style="font-size:clamp(32px,5vw,56px);margin:14px 0 24px">{{ section.settings.heading }}</h2>
+      <ol style="list-style:none;margin:0;padding:0">
+        {%- for block in section.blocks -%}
+          <li style="display:flex;gap:18px;border-bottom:1px solid rgba(17,17,17,.12);padding:14px 0" {{ block.shopify_attributes }}>
+            <span style="font-family:var(--display);font-weight:700;color:var(--wine)">0{{ forloop.index }}</span>
+            <span>{{ block.settings.step }}</span>
+          </li>
+        {%- endfor -%}
+      </ol>
+      <p class="muted" style="font-size:12px;margin-top:20px">Printed, never embroidered. Every UNfolds tote is a print.</p>
+    </div>
+  </div>
+</section>
+<style>#shopify-section-{{ section.id }} .wrap{grid-template-columns:1fr}@media(min-width:900px){#shopify-section-{{ section.id }} .wrap{grid-template-columns:1fr 1fr}}</style>
+{% schema %}
+{
+  "name": "UNfolds Print Studio",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The print studio" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "FROM IMAGINATION TO PRINT." },
+    { "type": "image_picker", "id": "image", "label": "Studio image" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Process step", "settings": [{ "type": "text", "id": "step", "label": "Step", "default": "Original graphic artwork, drawn in-house" }] }
+  ],
+  "presets": [{ "name": "UNfolds Print Studio" }]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="{{ 'brand-logo.png' | asset_url }}" alt="{{ shop.name }}" style="width:auto;height:132px;margin-bottom:16px" width="440" height="506" loading="lazy">
+        <p style="font-size:14px;color:rgba(243,240,233,.65);max-width:280px">Printed tote bags with original artwork. Printed, never embroidered. Tote bags are our only category.</p>
+      </div>
+      <div>
+        <h4>SHOP</h4>
+        <ul>
+          <li><a href="{{ routes.all_products_collection_url }}">All tote bags</a></li>
+          <li><a href="{{ routes.collections_url }}">Collections</a></li>
+          <li><a href="{{ routes.search_url }}">Search</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>BRAND</h4>
+        <ul>
+          <li><a href="/pages/our-world">Our world</a></li>
+          <li><a href="/pages/about">About</a></li>
+          <li><a href="/pages/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>SUPPORT</h4>
+        <ul>
+          <li><a href="/policies/shipping-policy">Shipping</a></li>
+          <li><a href="/policies/refund-policy">Returns</a></li>
+          <li><a href="/policies/privacy-policy">Privacy</a></li>
+          <li><a href="/policies/terms-of-service">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}. All artwork is original.</span>
+      <span>Printed, never embroidered. Tote bags only.</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}{ "name": "UNfolds Footer", "settings": [] }{% endschema %}

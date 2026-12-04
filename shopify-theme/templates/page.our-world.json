@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "statement": { "type": "unfolds-statement" },
+    "character": { "type": "unfolds-character" },
+    "studio": { "type": "unfolds-studio" },
+    "campaign": { "type": "unfolds-campaign" }
+  },
+  "order": ["statement", "character", "studio", "campaign"]
+}

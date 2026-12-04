@@ -1,0 +1,40 @@
+<div class="wrap pad">
+  <p class="eyebrow">Collection</p>
+  <h1 class="display" style="font-size:clamp(38px,7vw,80px);margin:12px 0">{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="muted" style="max-width:540px">{{ collection.description }}</div>{%- endif -%}
+
+  {%- if section.settings.show_filters and collection.all_tags.size > 0 -%}
+    <div class="filters" role="group" aria-label="Filter by tag">
+      <a href="{{ collection.url }}" class="{% unless current_tags %}is-active{% endunless %}">ALL</a>
+      {%- for tag in collection.all_tags -%}
+        {%- if current_tags contains tag -%}
+          <a href="{{ collection.url }}" class="is-active">{{ tag }} ✕</a>
+        {%- else -%}
+          <a href="{{ collection.url }}/{{ tag | handle }}">{{ tag }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- paginate collection.products by 12 -%}
+    {%- if collection.products.size > 0 -%}
+      <p class="muted" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;margin-top:22px">{{ collection.products_count }} TOTES</p>
+      <div class="product-grid">
+        {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- endfor -%}
+      </div>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:48px">
+        {%- if paginate.previous -%}<a class="btn btn--ghost" href="{{ paginate.previous.url }}">PREVIOUS</a>{%- endif -%}
+        {%- if paginate.next -%}<a class="btn btn--ghost" href="{{ paginate.next.url }}">NEXT</a>{%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="notice">Nothing here yet. This world is still in the studio — we only list products that exist.</div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "settings": [{ "type": "checkbox", "id": "show_filters", "label": "Show tag filters", "default": true }]
+}
+{% endschema %}

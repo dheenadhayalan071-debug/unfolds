@@ -1,0 +1,18 @@
+<div class="wrap pad">
+  <p class="eyebrow">Collections</p>
+  <h1 class="display" style="font-size:clamp(38px,7vw,80px);margin:12px 0 26px">EXPLORE THE COLLECTION.</h1>
+  <p class="muted" style="max-width:520px">Five collection concepts. Some worlds are stocked, some are still in the studio — we never imply inventory that isn’t there.</p>
+  <div class="collection-cards">
+    {%- for collection in collections -%}
+      {%- unless collection.handle == 'frontpage' -%}
+        <a class="collection-card reveal" href="{{ collection.url }}">
+          <span class="index">0{{ forloop.index }}</span>
+          <h3 class="display">{{ collection.title }}</h3>
+          <p>{{ collection.products_count }} product{% if collection.products_count != 1 %}s{% endif %}</p>
+        </a>
+      {%- endunless -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}{ "name": "Collections list", "settings": [] }{% endschema %}

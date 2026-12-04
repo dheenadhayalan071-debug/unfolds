@@ -1,0 +1,38 @@
+<section class="hero">
+  <div class="hero__media">
+    {%- if section.settings.video -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+    {%- elsif section.settings.image -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', alt: section.settings.image.alt | default: shop.name }}
+    {%- endif -%}
+  </div>
+  <div class="hero__content">
+    <p class="eyebrow hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="display">{{ section.settings.heading_1 }}<br><span class="outline">{{ section.settings.heading_2 }}</span></h1>
+    <p style="max-width:420px;opacity:.85;margin:0">{{ section.settings.subtext }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
+      <a class="btn" style="background:transparent;border-color:rgba(243,240,233,.5);color:var(--bone)" href="{{ section.settings.button_link_2 | default: '/pages/our-world' }}">{{ section.settings.button_label_2 }}</a>
+    </div>
+    <p class="hero__scroll">↓ SCROLL</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UNfolds Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Poster image" },
+    { "type": "video", "id": "video", "label": "Background video (optional)", "info": "Muted loop, compressed under 6MB." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Printed tote bags · Original artwork" },
+    { "type": "text", "id": "heading_1", "label": "Headline line 1", "default": "THE FIRST" },
+    { "type": "text", "id": "heading_2", "label": "Headline line 2 (outline)", "default": "DROP." },
+    { "type": "text", "id": "subtext", "label": "Supporting text", "default": "Original artwork, printed on quality canvas totes. Made in small batches." },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "EXPLORE THE FIRST DROP" },
+    { "type": "url", "id": "button_link", "label": "Primary link" },
+    { "type": "text", "id": "button_label_2", "label": "Secondary button", "default": "ENTER OUR WORLD" },
+    { "type": "url", "id": "button_link_2", "label": "Secondary link" }
+  ],
+  "presets": [{ "name": "UNfolds Hero" }]
+}
+{% endschema %}

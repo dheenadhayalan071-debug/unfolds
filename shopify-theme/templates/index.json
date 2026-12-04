@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "hero": { "type": "unfolds-hero" },
+    "marquee": { "type": "unfolds-marquee" },
+    "statement": { "type": "unfolds-statement" },
+    "drop": { "type": "unfolds-product-grid", "settings": { "collection": "frontpage" } },
+    "character": { "type": "unfolds-character" },
+    "collections": {
+      "type": "unfolds-collections",
+      "blocks": {
+        "c1": { "type": "world", "settings": { "title": "CHARACTER CLUB", "note": "Where the Unexpected lives." } },
+        "c2": { "type": "world", "settings": { "title": "OFFBEAT", "note": "Odd shapes, honest humour." } },
+        "c3": { "type": "world", "settings": { "title": "LITTLE THINGS", "note": "Small prints, big personality." } },
+        "c4": { "type": "world", "settings": { "title": "AFTER HOURS", "note": "Made for late-night wanderers." } },
+        "c5": { "type": "world", "settings": { "title": "CULTURE STUDIES", "note": "Observations from the everyday." } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5"]
+    },
+    "campaign": { "type": "unfolds-campaign" },
+    "studio": {
+      "type": "unfolds-studio",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "step": "Original graphic artwork, drawn in-house" } },
+        "s2": { "type": "step", "settings": { "step": "Design development & print preparation" } },
+        "s3": { "type": "step", "settings": { "step": "Screen printing on canvas fabric" } },
+        "s4": { "type": "step", "settings": { "step": "Finished tote bags, checked by hand" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"]
+    },
+    "newsletter": { "type": "unfolds-newsletter" }
+  },
+  "order": ["hero", "marquee", "statement", "drop", "character", "collections", "campaign", "studio", "newsletter"]
+}

@@ -1,0 +1,45 @@
+<div class="wrap pad">
+  <p class="eyebrow">Shopping bag</p>
+  <h1 class="display" style="font-size:clamp(36px,6vw,64px);margin:12px 0 24px">YOUR BAG.</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <p class="muted">Your bag is empty. Your imagination shouldn’t be.</p>
+    <a class="btn" href="{{ routes.all_products_collection_url }}" style="margin-top:20px">EXPLORE THE DROP</a>
+  {%- else -%}
+    {%- form 'cart', cart -%}
+      <table class="cart-table">
+        <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                <div class="cart-line">
+                  {%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.title }}{%- endif -%}
+                  <div>
+                    <a href="{{ item.url }}" style="font-family:var(--display);font-weight:700;text-transform:uppercase">{{ item.product.title }}</a>
+                    {%- unless item.variant.title contains 'Default' -%}<div class="muted" style="font-size:13px">{{ item.variant.title }}</div>{%- endunless -%}
+                    <div class="muted" style="font-size:13px">{{ item.original_price | money }} each</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="qty">
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.product.title | escape }}">
+                </div>
+              </td>
+              <td>{{ item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="cart-total"><span>SUBTOTAL</span><span>{{ cart.total_price | money }}</span></div>
+      <p class="muted" style="font-size:13px">Shipping &amp; taxes calculated at checkout.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn btn--ghost" type="submit" name="update">UPDATE BAG</button>
+        <button class="btn" type="submit" name="checkout">PROCEED TO CHECKOUT</button>
+      </div>
+    {%- endform -%}
+  {%- endif -%}
+</div>
+
+{% schema %}{ "name": "Cart page", "settings": [] }{% endschema %}

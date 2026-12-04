@@ -1,0 +1,45 @@
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="{{ routes.root_url }}" class="logo" aria-label="{{ shop.name }}">
+      {%- if settings.logo -%}
+        {{ settings.logo | image_url: width: 480 | image_tag: class: 'logo__img', alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        <img src="{{ 'brand-lockup.png' | asset_url }}" alt="{{ shop.name }}" class="logo__img" width="420" height="102" loading="eager">
+      {%- endif -%}
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="{{ routes.root_url }}">HOME</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">SHOP</a></li>
+        <li><a href="{{ routes.collections_url }}">COLLECTIONS</a></li>
+        <li><a href="/pages/our-world">OUR WORLD</a></li>
+        <li><a href="/pages/about">ABOUT</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="{{ routes.search_url }}" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <button class="icon-btn" data-cart-open aria-label="Open bag">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+      <button class="icon-btn burger" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" data-mobile-menu aria-hidden="true">
+  <button class="mobile-menu__close" data-menu-close aria-label="Close menu">✕</button>
+  <ul>
+    <li><a href="{{ routes.root_url }}">HOME</a></li>
+    <li><a href="{{ routes.all_products_collection_url }}">SHOP</a></li>
+    <li><a href="{{ routes.collections_url }}">COLLECTIONS</a></li>
+    <li><a href="/pages/our-world">OUR WORLD</a></li>
+    <li><a href="/pages/about">ABOUT</a></li>
+  </ul>
+</div>
+
+{% schema %}{ "name": "UNfolds Header", "settings": [] }{% endschema %}
