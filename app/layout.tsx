@@ -5,6 +5,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import IntroLoader from "@/components/IntroLoader";
+import Cursor from "@/components/Cursor";
+import SmoothScroll from "@/components/SmoothScroll";
+import PageTransition from "@/components/PageTransition";
 import { BRAND } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 
@@ -29,7 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CartProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-ink focus:text-bone focus:px-4 focus:py-2">Skip to content</a>
+          <SmoothScroll />
+          <Cursor />
           <IntroLoader />
+          <PageTransition />
           <Navbar dark />
           <main id="main">{children}</main>
           <Footer />

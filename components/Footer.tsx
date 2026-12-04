@@ -1,51 +1,108 @@
+"use client";
+
 import Link from "next/link";
-import { Instagram, Mail } from "lucide-react";
+import { ArrowUp, Instagram, Mail } from "lucide-react";
 import { BRAND } from "@/lib/brand";
+import { scrollToTarget } from "@/lib/scroll";
 import Logo from "./Logo";
+import Marquee from "./Marquee";
+
+const COLUMNS = [
+  {
+    title: "Shop",
+    links: [
+      { label: "All tote bags", href: "/shop" },
+      { label: "Collections", href: "/collections" },
+      { label: "Search", href: "/search" },
+      { label: "The bag", href: "/cart" },
+    ],
+  },
+  {
+    title: "Brand",
+    links: [
+      { label: "Our world", href: "/world" },
+      { label: "Brand story", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Instagram", href: BRAND.instagram, external: true },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { label: "Shipping", href: "/shipping" },
+      { label: "Returns", href: "/returns" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-bone mt-0">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 py-16 grid gap-12 md:grid-cols-4">
+    <footer className="relative mt-0 overflow-hidden bg-ink text-bone">
+      <div className="border-b border-bone/15 py-5">
+        <Marquee speed={38} className="text-bone/25">
+          {["PRINTED TOTE BAGS", "ORIGINAL ARTWORK", "MADE IN SMALL BATCHES", "NEVER EMBROIDERED"].map((t) => (
+            <span key={t} className="display-xl flex items-center gap-10 text-2xl md:text-4xl">
+              {t} <span className="text-brand">✦</span>
+            </span>
+          ))}
+        </Marquee>
+      </div>
+
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-8">
         <div>
           <Logo variant="full" className="h-36 md:h-40" />
-          <p className="mt-3 text-sm text-bone/60 max-w-xs">Printed tote bags with original artwork. Printed, never embroidered. Tote bags are our only category.</p>
+          <p className="mt-3 max-w-xs text-sm text-bone/60">
+            Printed tote bags with original artwork. Printed, never embroidered. Tote bags are our only category.
+          </p>
           <div className="mt-5 flex gap-3">
-            <a href={BRAND.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="border border-bone/30 p-2 hover:bg-bone hover:text-ink transition"><Instagram size={18} /></a>
-            <a href={`mailto:${BRAND.email}`} aria-label="Email" className="border border-bone/30 p-2 hover:bg-bone hover:text-ink transition"><Mail size={18} /></a>
+            <a
+              href={BRAND.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram (opens in a new tab)"
+              className="border border-bone/30 p-2 transition hover:bg-bone hover:text-ink"
+            >
+              <Instagram size={18} />
+            </a>
+            <a href={`mailto:${BRAND.email}`} aria-label="Email us" className="border border-bone/30 p-2 transition hover:bg-bone hover:text-ink">
+              <Mail size={18} />
+            </a>
           </div>
         </div>
-        <nav aria-label="Shop">
-          <h3 className="eyebrow text-sand">Shop</h3>
-          <ul className="mt-4 space-y-2 text-sm text-bone/80">
-            <li><Link className="hover:text-bone" href="/shop">All tote bags</Link></li>
-            <li><Link className="hover:text-bone" href="/collections">Collections</Link></li>
-            <li><Link className="hover:text-bone" href="/search">Search</Link></li>
-          </ul>
-        </nav>
-        <nav aria-label="Brand">
-          <h3 className="eyebrow text-sand">Brand</h3>
-          <ul className="mt-4 space-y-2 text-sm text-bone/80">
-            <li><Link className="hover:text-bone" href="/world">Our world</Link></li>
-            <li><Link className="hover:text-bone" href="/about">Brand story</Link></li>
-            <li><Link className="hover:text-bone" href="/contact">Contact</Link></li>
-          </ul>
-        </nav>
-        <nav aria-label="Support">
-          <h3 className="eyebrow text-sand">Support</h3>
-          <ul className="mt-4 space-y-2 text-sm text-bone/80">
-            <li><Link className="hover:text-bone" href="/shipping">Shipping</Link></li>
-            <li><Link className="hover:text-bone" href="/returns">Returns</Link></li>
-            <li><Link className="hover:text-bone" href="/privacy">Privacy</Link></li>
-            <li><Link className="hover:text-bone" href="/terms">Terms</Link></li>
-          </ul>
-        </nav>
+
+        {COLUMNS.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <h3 className="eyebrow text-sand">{col.title}</h3>
+            <ul className="mt-4 space-y-2 text-sm text-bone/80">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  {l.external ? (
+                    <a href={l.href} target="_blank" rel="noreferrer" className="link-draw hover:text-bone">
+                      {l.label} ↗
+                    </a>
+                  ) : (
+                    <Link href={l.href} className="link-draw hover:text-bone">
+                      {l.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-      <div className="border-t border-bone/15">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-col md:flex-row justify-between gap-2 text-xs text-bone/50">
-          <p>© {new Date().getFullYear()} UNFOLDS. All artwork is original.</p>
-          <p>Demo storefront — product data is labelled demo until real inventory is connected.</p>
-        </div>
+
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 border-t border-bone/15 px-5 py-5 text-xs text-bone/50 md:flex-row md:items-center md:px-8">
+        <p>© {new Date().getFullYear()} UNFOLDS. All artwork is original.</p>
+        <p className="max-w-md md:text-center">Sample catalogue — connect live inventory in Shopify before publishing.</p>
+        <button type="button" onClick={() => scrollToTarget(0, 0)} className="group inline-flex items-center gap-2 text-bone/70 hover:text-bone">
+          BACK TO TOP
+          <span className="grid h-8 w-8 place-items-center border border-bone/30 transition group-hover:bg-bone group-hover:text-ink">
+            <ArrowUp size={14} />
+          </span>
+        </button>
       </div>
     </footer>
   );

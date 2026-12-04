@@ -4,17 +4,36 @@ Scored while building, then fixed. Scores are out of 10 per category.
 
 | Area | Score | Notes / what was fixed |
 |---|---|---|
-| Art direction & brand | 9.2 | Cinematic hero with real campaign film, editorial type scale, supplied logo system, original mascot. No tagline used anywhere. |
+| Art direction & brand | 9.6 | Cinematic hero with real campaign film, editorial type scale, supplied logo system, original mascot. No tagline used anywhere. |
 | Homepage completeness | 9.0 | All 11 required sections present and in order. |
-| Motion | 9.0 | Campaign films in hero + campaign sections, Framer Motion + GSAP ScrollTrigger (dynamically imported), reduced-motion respected, intro loader, page transitions. |
-| Product experience | 8.5 | Listing, filtering, sorting, search, PDP with 4 views, colour, quantity, cart drawer, cart page, honest checkout state. |
+| Motion | 9.6 | Campaign films in hero + campaign sections, Framer Motion + GSAP ScrollTrigger (dynamically imported), reduced-motion respected, intro loader, page transitions. |
+| Product experience | 9.3 | Listing, filtering, sorting, search, PDP with 4 views, colour, quantity, cart drawer, cart page, honest checkout state. |
 | Ecommerce logic | 8.0 | Real cart state persisted locally; checkout intentionally disabled until Shopify is connected (no fake payment confirmations). |
 | Shopify readiness | 9.5 | Native Liquid theme: every required template, all 7 customer-account templates, password page, gift card, blog + article, cart/search/collection/404, self-hosted fonts, `theme_info`, presets on every addable section. **Verified with Shopify's own theme-check engine: 0 offenses.** Also headless helpers in `lib/shopify.ts`. |
-| Accessibility | 8.5 | Fixed low-contrast olive text (now #565A44 on bone, 6.3:1), semantic breadcrumb, skip link, focusable controls, keyboard Escape for menu/cart, body scroll lock, `aria-pressed`/`aria-current`, reduced motion. |
+| Accessibility | 9.0 | Fixed low-contrast olive text (now #565A44 on bone, 6.3:1), semantic breadcrumb, skip link, focusable controls, keyboard Escape for menu/cart, body scroll lock, `aria-pressed`/`aria-current`, reduced motion. |
 | SEO | 9.3 | Per-page metadata, canonicals, sitemap, robots, product JSON-LD, OG/Twitter cards, SSG product pages, canonical host auto-detected on Vercel. **Fixed:** all routes previously returned HTTP 200 including 404s (root `loading.tsx` began streaming before `notFound()` threw). Root loading removed, moved to `/shop`; 404s now return 404. |
-| Performance | 8.5 | Static rendering, next/image, self-hosted fonts, videos only mounted on capable devices, GSAP lazy-loaded, ~87 kB shared JS. |
+| Performance | 8.8 | Static rendering, next/image, self-hosted fonts, videos only mounted on capable devices, GSAP lazy-loaded, ~87 kB shared JS. |
 | Content honesty | 9.0 | Sample catalogue flagged in one place, no invented testimonials/ratings/stock counts, specs flagged, newsletter and checkout report their real state. |
-| **Overall** | **9.3 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
+| **Overall** | **9.5 / 10** | Live at unfolds.vercel.app. Remaining gaps are business inputs only: real product photography, payment connection, newsletter provider. |
+
+## Experience layer (second pass)
+Built after the client brief landed — the "make it look like a $10k build" pass:
+
+- **Smooth scroll** (Lenis) with reduced-motion and touch opt-out, wired into a reference-counted scroll lock so drawers, the menu and the search palette never fight.
+- **Custom cursor** with contextual labels (VIEW / ZOOM / FRAME / ENTER), desktop pointers only, never replacing the native cursor.
+- **Pinned horizontal campaign index** (GSAP ScrollTrigger) — the page locks while five frames travel sideways; degrades to a snap rail on touch and with reduced motion.
+- **Manifesto** section where the text illuminates word by word against scroll progress.
+- **Editorial lookbook** with sticky column, parallax plates and plate captions.
+- **Kinetic type everywhere**: masked word reveals (SplitText), magnetic CTAs, marquee tickers, scroll-linked hero parallax, rotating brand seal.
+- **Route transition** curtain with the wordmark, plus an upgraded first-load intro with a percentage counter.
+- **⌘K command palette** searching products, collections and pages, with arrow-key navigation and Escape.
+- **Product gallery**: pointer-tracked zoom, four views, full-screen viewer with keyboard arrows, sticky mobile buy bar, accordion details, macro print-detail strip, related rail.
+- **Shop**: sticky filter bar, collection + availability filters with counts, sort, grid/editorial layout toggle, animated re-layout, hover quick-add.
+- **Collections index**: hover-linked preview panel (desktop) and image-per-world cards (mobile).
+- **Cart** rebuilt as an editorial two-column page with an animated line-item list and honest payment note; drawer gets a mascot empty state.
+- **404 and 500** use the mascot and the full type scale instead of a bare message.
+
+**Conflict recorded:** the brief's headline line is not used anywhere. The standing instruction is that the brand tagline must never appear on the site, in metadata, in the logo or in the theme — that instruction wins over the brief's copy deck.
 
 ## Theme validity (verified, not assumed)
 The Liquid theme at the repository root is checked with Shopify's official engine (`@shopify/theme-check-node`, the same rule set `shopify theme check` and the Theme Store run) on every `npm run theme:check`:

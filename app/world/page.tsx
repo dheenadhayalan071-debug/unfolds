@@ -1,7 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Mascot } from "@/components/ToteVisual";
 import Reveal from "@/components/Reveal";
+import SplitText from "@/components/SplitText";
+import ParallaxImage from "@/components/ParallaxImage";
+import AmbientVideo from "@/components/AmbientVideo";
+import Marquee from "@/components/Marquee";
 import { BRAND } from "@/lib/brand";
 import { PRODUCTS } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
@@ -16,19 +19,46 @@ export default function WorldPage() {
   const characterClub = PRODUCTS.filter((p) => p.collection === "character-club");
   return (
     <div className="bg-bone">
-      <section data-hero-dark className="bg-ink text-bone pt-32 pb-20">
+      <section data-hero-dark className="relative overflow-hidden bg-ink pb-20 pt-32 text-bone">
+        <div className="pointer-events-none absolute -right-32 top-10 h-[520px] w-[520px] rounded-full border border-bone/10" aria-hidden />
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <p className="eyebrow text-sand">Our world</p>
-          <h1 className="display-xl text-[13vw] md:text-[7rem] mt-4">NOT MADE<br />TO BLEND IN.</h1>
-          <p className="mt-6 max-w-xl text-bone/75">A label built around original characters, printed artwork and the idea that what you carry should say something.</p>
+          <SplitText text={"NOT MADE\nTO BLEND IN."} as="h1" className="display-xl mt-4 text-[12vw] md:text-[7rem]" stagger={0.06} />
+          <Reveal delay={0.2}>
+            <p className="mt-6 max-w-xl text-bone/75">A label built around original characters, printed artwork and the idea that what you carry should say something.</p>
+          </Reveal>
+          <div className="mt-10 flex flex-wrap gap-3 text-[10px] uppercase tracking-[0.28em] text-bone/50">
+            <span className="border border-bone/25 px-3 py-2">Campaign 01</span>
+            <span className="border border-bone/25 px-3 py-2">Character universe</span>
+            <span className="border border-bone/25 px-3 py-2">Print studio</span>
+          </div>
         </div>
       </section>
+
+      <section className="relative h-[62vh] overflow-hidden bg-ink" aria-label="Campaign film">
+        <AmbientVideo src={BRAND.campaignVideo} poster={BRAND.campaignPoster} alt="UNFOLDS campaign film" imageClassName="opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/30" />
+        <div className="absolute inset-0 grid place-items-center text-center">
+          <div>
+            <p className="eyebrow text-sand">The campaign</p>
+            <p className="display-xl mt-3 text-4xl text-bone md:text-6xl">ART YOU CAN CARRY.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="border-y border-bone/15 bg-ink py-3 text-bone/60" aria-hidden>
+        <Marquee speed={34} className="text-[10px] uppercase tracking-[0.32em]">
+          {["Original characters", "Printed canvas", "Small batches", "Never embroidered"].map((t) => (
+            <span key={t} className="flex items-center gap-10">{t} <span className="text-brand">✦</span></span>
+          ))}
+        </Marquee>
+      </div>
 
       <section className="py-24" aria-labelledby="characters">
         <div className="mx-auto max-w-7xl px-5 md:px-8 grid lg:grid-cols-2 gap-14 items-center">
           <div>
             <p className="eyebrow text-oliveInk">The character universe</p>
-            <h2 id="characters" className="display-xl text-5xl md:text-6xl mt-4">MEET {BRAND.mascotName.toUpperCase()}.</h2>
+            <SplitText text={`MEET ${BRAND.mascotName.toUpperCase()}.`} as="h2" className="display-xl mt-4 text-5xl md:text-6xl" />
             <p className="mt-6 text-smoke leading-relaxed max-w-md">
               Entirely original, drawn in-house, and built to be printed. {BRAND.mascotName} shifts expression, pose and mood
               across every design — playful, a little defiant, never borrowed from anyone else&apos;s cartoon.
@@ -52,13 +82,17 @@ export default function WorldPage() {
       <section className="bg-smoke text-bone py-24" aria-labelledby="studio">
         <div className="mx-auto max-w-7xl px-5 md:px-8 grid lg:grid-cols-2 gap-14 items-center">
           <Reveal>
-            <div className="relative aspect-[4/3] overflow-hidden">
-              <Image src="/images/studio-02.jpg" alt="Original artwork and a freshly printed canvas tote in the UNFOLDS print studio" fill className="object-cover" />
-            </div>
+            <ParallaxImage
+              src="/images/studio-02.jpg"
+              alt="Original artwork and a freshly printed canvas tote in the UNFOLDS print studio"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              wrapperClassName="aspect-[4/3]"
+              strength={38}
+            />
           </Reveal>
           <div>
             <p className="eyebrow text-sand">The print studio</p>
-            <h2 id="studio" className="display-xl text-5xl mt-4">FROM IMAGINATION<br />TO PRINT.</h2>
+            <SplitText text={"FROM IMAGINATION\nTO PRINT."} as="h2" className="display-xl mt-4 text-5xl" />
             <ol className="mt-8 space-y-4">
               {[
                 ["01", "Draw", "Original artwork, sketched and refined in-house."],

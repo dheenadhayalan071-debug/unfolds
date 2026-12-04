@@ -38,7 +38,7 @@ export default function CheckoutPage() {
                 <p className="flex items-center gap-2 font-display font-bold text-wine"><AlertTriangle size={18} /> PAYMENT NOT CONNECTED YET</p>
                 <p className="mt-3 text-sm text-smoke leading-relaxed">
                   This demo storefront is not connected to a live payment provider, so checkout is disabled.
-                  No payment is taken and no order is placed. To go live, connect Shopify (Storefront API or the included Liquid theme) — see <code className="bg-ink/10 px-1">lib/shopify.ts</code> and <code className="bg-ink/10 px-1">shopify-theme/README.md</code>.
+                  No payment is taken and no order is placed. To go live, connect Shopify (Storefront API or the included Liquid theme) — see <code className="bg-ink/10 px-1">lib/shopify.ts</code> and <code className="bg-ink/10 px-1">THEME.md</code>.
                 </p>
               </div>
             )}
