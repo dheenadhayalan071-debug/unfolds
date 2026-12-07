@@ -29,7 +29,7 @@ Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · GSAP-r
 - **Shopify** — headless-ready (`lib/shopify.ts`) + a complete native Liquid theme at the **repository root** (Shopify's GitHub integration requires it there), validated with Shopify's own theme-check engine (`npm run theme:check` → 0 offenses).
 
 ## Demo data honesty
-All 8 products are **sample data** from `lib/products.ts`, disclosed once in the catalogue note (“Sample catalogue — connect live inventory in Shopify…”) rather than stamped across every card. No fake testimonials, ratings, stock counts or payment confirmations. Checkout shows an explicit “payment not connected” state until Shopify credentials are set.
+All 13 products are **sample data** from `lib/products.ts` — one or more per collection, each with its own original vector print, disclosed once in the catalogue note (“Sample catalogue — connect live inventory in Shopify…”) rather than stamped across every card. No fake testimonials, ratings, stock counts or payment confirmations. Checkout shows an explicit “payment not connected” state until Shopify credentials are set.
 
 ## Environment
 Deployed on Vercel (project `unfolds`). Copy `.env.example` to `.env.local` for local work:
