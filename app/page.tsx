@@ -403,7 +403,7 @@ function Story() {
 /* ------------------------------------------------------------ how it unfolds */
 function HowItUnfolds() {
   const STEPS = [
-    { t: "Choose a print", d: "Eight original prints, each made for canvas. Filter by world, availability or mood." },
+    { t: "Choose a print", d: `${PRODUCTS.length} original prints, each made for canvas. Filter by world, availability or mood.` },
     { t: "Add it to the bag", d: "Pick a colour and quantity. The bag persists between visits on this device." },
     { t: "Checkout, honestly", d: "Payments aren't connected yet — the checkout tells you so instead of pretending to charge you." },
   ];

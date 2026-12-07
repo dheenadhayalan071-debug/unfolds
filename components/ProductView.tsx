@@ -241,8 +241,8 @@ export default function ProductView({ product }: { product: Product }) {
               <p className="eyebrow text-oliveInk">Print detail</p>
               <h2 className="display-xl mt-3 text-3xl md:text-4xl">THE MARK<br />IN THE CANVAS.</h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-smoke">
-                Ink sits in the weave, not on top of it. Up close you can see the canvas grain under the {p.printLabel.toLowerCase()}{" "}
-                print — the reason we print rather than embroider.
+                Ink sits in the weave, not on top of it. Up close you can see the canvas grain under the{" "}
+                {p.printLabel.replace(/\s*print$/i, "").toLowerCase()} print — the reason we print rather than embroider.
               </p>
             </div>
             <div className="relative aspect-[16/9] overflow-hidden bg-[#E9E4D8]">

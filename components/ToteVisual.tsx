@@ -85,6 +85,63 @@ function Print({ kind, accent }: { kind: PrintKind; accent: string }) {
           )}
         </g>
       );
+    case "glance":
+      return (
+        <g stroke={ink} fill="none" strokeWidth="2.6" strokeLinecap="round">
+          <path d="M58 108 Q78 89 98 108 Q78 127 58 108" />
+          <path d="M102 108 Q122 89 142 108 Q122 127 102 108" />
+          <circle cx="78" cy="108" r="5.5" fill={ink} stroke="none" />
+          <circle cx="122" cy="108" r="5.5" fill={accent} stroke="none" />
+          <path d="M66 132 Q100 145 134 132" stroke={accent} strokeWidth="2.2" />
+        </g>
+      );
+    case "zigzag":
+      return (
+        <g fill="none" strokeLinecap="square">
+          <path d="M64 78 L96 112 L76 114 L110 148" stroke={ink} strokeWidth="9" strokeLinejoin="miter" />
+          <path d="M64 78 L96 112 L76 114 L110 148" stroke={accent} strokeWidth="3" strokeDasharray="7 9" />
+          <path d="M112 76 H142 M112 86 H132" stroke={ink} strokeWidth="2.6" />
+        </g>
+      );
+    case "cup":
+      return (
+        <g stroke={ink} fill="none" strokeWidth="2.6" strokeLinecap="round">
+          <path d="M76 104 H120 V140 Q120 148 112 148 H84 Q76 148 76 140 Z" />
+          <path d="M120 112 Q138 112 138 126 Q138 140 120 140" />
+          <path d="M88 94 Q84 86 90 78 M102 94 Q98 86 104 78" stroke={accent} strokeWidth="2.4" />
+          <path d="M78 118 H118" stroke={accent} strokeWidth="2.4" />
+        </g>
+      );
+    case "tape":
+      return (
+        <g>
+          <rect x="54" y="88" width="92" height="48" rx="5" fill="none" stroke={ink} strokeWidth="2.6" />
+          <circle cx="78" cy="112" r="10" fill="none" stroke={ink} strokeWidth="2.2" />
+          <circle cx="122" cy="112" r="10" fill="none" stroke={ink} strokeWidth="2.2" />
+          <rect x="88" y="100" width="24" height="10" fill={accent} opacity="0.85" />
+          <text x="100" y="130" textAnchor="middle" fontSize="7" letterSpacing="2.4" fill={ink} fontFamily="sans-serif" fontWeight="700">SIDE B</text>
+        </g>
+      );
+    case "sun":
+      return (
+        <g>
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
+            <line
+              key={i}
+              x1="100"
+              y1="88"
+              x2="100"
+              y2="66"
+              stroke={ink}
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              transform={`rotate(${i * 30} 100 112)`}
+            />
+          ))}
+          <circle cx="100" cy="112" r="15" fill={accent} />
+          <circle cx="100" cy="112" r="6" fill={ink} opacity="0.8" />
+        </g>
+      );
     default:
       return (
         <g>
